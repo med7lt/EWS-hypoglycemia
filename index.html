@@ -7,9 +7,8 @@
   <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1D09lhJMWWWf9SVFTNwbMV0rL5p8ozPgo=w256" />
   <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1D09lhJMWWWf9SVFTNwbMV0rL5p8ozPgo=w256" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* รองรับ iPhone, iPad, Android และคอมพิวเตอร์ */
     html {
       -webkit-text-size-adjust: 100%;
       touch-action: manipulation;
@@ -18,29 +17,53 @@
       font-family: 'Noto Sans Thai', sans-serif;
       font-size: 16px;
       line-height: 1.6;
-      background: linear-gradient(135deg, #eef8ff 0%, #f7fbff 48%, #fff4f8 100%);
+      background: linear-gradient(135deg, #e0f2fe 0%, #f5f3ff 50%, #fce7f3 100%);
       color: #1e293b;
       padding-bottom: env(safe-area-inset-bottom);
     }
-    input, select, textarea {
-      font-size: 16px !important;
-    }
-    .overflow-y-auto, .overflow-x-auto {
-      -webkit-overflow-scrolling: touch;
-    }
-    button, select, label {
-      min-height: 40px;
-    }
+    .hidden { display: none !important; }
+    input, select, textarea { font-size: 16px !important; }
+    .overflow-y-auto, .overflow-x-auto { -webkit-overflow-scrolling: touch; }
+    button, select, label { min-height: 40px; }
+
     .pastel-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.18), 0 4px 12px -4px rgba(244, 114, 182, 0.08);
+    }
+    .sidebar-panel {
       background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid #dbeafe;
-      box-shadow: 0 8px 28px -8px rgba(56, 189, 248, 0.16);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-right: 1.5px solid rgba(224, 242, 254, 0.9);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), width 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
     }
-    .pulse-rose {
-      animation: pulseRose 1.8s infinite;
+    @media (min-width: 1024px) {
+      .sidebar-collapsed {
+        width: 0 !important;
+        min-width: 0 !important;
+        border-right-width: 0 !important;
+        overflow: hidden !important;
+        opacity: 0;
+        pointer-events: none;
+      }
     }
+    .nav-item-active {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px -4px rgba(56, 189, 248, 0.45);
+    }
+    .nav-item-idle {
+      background: transparent;
+      color: #475569;
+    }
+    .nav-item-idle:hover {
+      background: rgba(224, 242, 254, 0.65);
+      color: #0369a1;
+    }
+    .pulse-rose { animation: pulseRose 1.8s infinite; }
     @keyframes pulseRose {
       0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.35); }
       50% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
@@ -61,9 +84,10 @@
     .animate-toast-out { animation: toastOut 0.22s ease-in forwards; }
     .animate-pop-in { animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: #bae6fd; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #7dd3fc; }
+
     @media print {
       body { background: #fff !important; color: #000 !important; }
       .no-print { display: none !important; }
@@ -100,380 +124,441 @@
     <p id="loadingText" class="text-base text-sky-800 font-semibold">กำลังเชื่อมต่อฐานข้อมูล Google Sheets...</p>
   </div>
 
-  <!-- Top Navigation -->
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-sky-100 shadow-sm shadow-sky-100/60 no-print">
-    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
-      <div class="flex items-center gap-2.5">
-        <!-- Glucometer Icon Showing 70 -->
-        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-sky-300 via-sky-400 to-indigo-300 flex items-center justify-center shadow-md shadow-sky-200 shrink-0 p-1">
-          <svg viewBox="0 0 48 48" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="เครื่องเจาะน้ำตาล 70">
-            <rect x="11" y="4" width="26" height="33" rx="7" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.2"/>
-            <rect x="15" y="9" width="18" height="14" rx="3" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1.2"/>
-            <text x="24" y="19.5" text-anchor="middle" fill="#E11D48" font-family="sans-serif" font-weight="800" font-size="11.5">70</text>
-            <circle cx="24" cy="29.5" r="2.6" fill="#38BDF8"/>
-            <circle cx="17.5" cy="29.5" r="1.4" fill="#BAE6FD"/>
-            <circle cx="30.5" cy="29.5" r="1.4" fill="#BAE6FD"/>
-            <rect x="21" y="37" width="6" height="7" rx="1.2" fill="#F8FAFC" stroke="#0284C7" stroke-width="1.6"/>
-            <path d="M24 41.5C24 41.5 21.8 44 21.8 45.3C21.8 46.5 22.8 47.4 24 47.4C25.2 47.4 26.2 46.5 26.2 45.3C26.2 44 24 41.5 24 41.5Z" fill="#F43F5E"/>
-          </svg>
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" onclick="closeMobileSidebar()" class="hidden fixed inset-0 z-30 bg-sky-950/30 backdrop-blur-sm lg:hidden no-print"></div>
+
+  <!-- ==================== APP SHELL ==================== -->
+  <div class="min-h-screen flex">
+
+    <!-- LEFT SIDEBAR -->
+    <aside id="appSidebar" class="sidebar-panel fixed lg:sticky top-0 left-0 z-40 h-screen w-72 shrink-0 flex flex-col -translate-x-full lg:translate-x-0 no-print">
+      <!-- Brand Header -->
+      <div class="p-4 border-b border-sky-100/80 flex items-start justify-between gap-2">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-300 via-sky-400 to-pink-300 flex items-center justify-center shadow-md shadow-sky-200 shrink-0 p-1 mt-0.5">
+            <svg viewBox="0 0 48 48" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="เครื่องเจาะน้ำตาล 70">
+              <rect x="11" y="4" width="26" height="33" rx="7" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.2"/>
+              <rect x="15" y="9" width="18" height="14" rx="3" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1.2"/>
+              <text x="24" y="19.5" text-anchor="middle" fill="#E11D48" font-family="sans-serif" font-weight="800" font-size="11.5">70</text>
+              <circle cx="24" cy="29.5" r="2.6" fill="#38BDF8"/>
+              <circle cx="17.5" cy="29.5" r="1.4" fill="#F9A8D4"/>
+              <circle cx="30.5" cy="29.5" r="1.4" fill="#F9A8D4"/>
+              <rect x="21" y="37" width="6" height="7" rx="1.2" fill="#F8FAFC" stroke="#0284C7" stroke-width="1.6"/>
+              <path d="M24 41.5C24 41.5 21.8 44 21.8 45.3C21.8 46.5 22.8 47.4 24 47.4C25.2 47.4 26.2 46.5 26.2 45.3C26.2 44 24 41.5 24 41.5Z" fill="#F43F5E"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-extrabold text-[15px] text-slate-800 leading-snug">Early Warning Sign Hypoglycemia</div>
+            <div class="text-xs text-sky-600 font-medium leading-snug mt-0.5">ระบบเฝ้าระวังภาวะน้ำตาลในเลือดต่ำ</div>
+          </div>
         </div>
-        <div>
-          <h1 class="font-bold text-base sm:text-xl tracking-tight text-slate-800 leading-tight">Early Warning Sign Hypoglycemia</h1>
-          <p class="text-xs sm:text-sm text-sky-600 font-medium">ระบบเฝ้าระวังภาวะน้ำตาลในเลือดต่ำในผู้ป่วยเบาหวาน</p>
+        <button onclick="toggleSidebar()" title="ซ่อนแถบเมนูด้านซ้าย" class="w-9 h-9 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 flex items-center justify-center shrink-0 transition min-h-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+      </div>
+
+      <!-- Sidebar Scrollable Content -->
+      <div class="flex-1 overflow-y-auto p-3.5 space-y-5">
+        <!-- Main Topics -->
+        <div class="space-y-1.5">
+          <div class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400">หัวข้อหลัก</div>
+
+          <!-- Topic 1: Monitor + Sub-list of Active Patients -->
+          <div>
+            <div class="flex items-center gap-1">
+              <button onclick="switchView('monitor'); closeMobileSidebar();" id="navMonitor" class="flex-1 flex items-center justify-between px-3.5 py-2.5 rounded-2xl font-bold text-sm transition nav-item-active">
+                <span class="flex items-center gap-2.5"><span class="text-lg">🩺</span><span>เฝ้าระวังอาการ</span></span>
+                <span id="sidebarActiveCount" class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-white/25">0</span>
+              </button>
+              <button onclick="togglePatientSublist()" id="btnToggleSublist" title="พับ/กางรายชื่อผู้ป่วย" class="w-9 h-10 rounded-xl bg-sky-50/80 hover:bg-sky-100 text-sky-700 flex items-center justify-center transition shrink-0">
+                <svg id="sublistChevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+            </div>
+
+            <!-- Active Patients Sub-list under Monitor -->
+            <div id="sidebarPatientSublist" class="mt-2 ml-2.5 pl-3 border-l-2 border-sky-200 space-y-2">
+              <input id="searchActive" oninput="renderActiveList()" type="text" placeholder="🔍 ค้นหา ชื่อ / HN / AN..."
+                class="w-full px-3 py-2 rounded-xl bg-sky-50/80 border border-sky-200 text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-sky-400 transition" />
+              <div id="activePatientList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+
+          <!-- Topic 2: Registry -->
+          <button onclick="switchView('registry'); closeMobileSidebar();" id="navRegistry" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl font-bold text-sm transition nav-item-idle">
+            <span class="flex items-center gap-2.5"><span class="text-lg">🗂️</span><span>ทะเบียนผู้ป่วย</span></span>
+            <span id="sidebarTotalCount" class="px-2 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-700">0</span>
+          </button>
+
+          <!-- Topic 3: Assessment -->
+          <button onclick="switchView('assessment'); closeMobileSidebar();" id="navAssessment" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl font-bold text-sm transition nav-item-idle">
+            <span class="flex items-center gap-2.5"><span class="text-lg">📚</span><span>ประเมินความรู้เบาหวาน</span></span>
+            <span id="sidebarAsmCount" class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">0</span>
+          </button>
+        </div>
+
+        <!-- Quick Tools -->
+        <div class="space-y-1.5 pt-2 border-t border-sky-100/80">
+          <div class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400">เครื่องมือด่วน</div>
+          <button onclick="openPatientModal(); closeMobileSidebar();" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 transition">
+            <span class="w-7 h-7 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-sm">➕</span>
+            <span>เพิ่มผู้ป่วยใหม่</span>
+          </button>
+          <button onclick="openScannerModal(); closeMobileSidebar();" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 hover:bg-violet-50 hover:text-violet-700 transition">
+            <span class="w-7 h-7 rounded-xl bg-violet-100 text-violet-600 flex items-center justify-center text-sm">📷</span>
+            <span>สแกนสติ๊กเกอร์ AI</span>
+          </button>
+          <button onclick="openOverdueModal(); closeMobileSidebar();" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 hover:bg-rose-50 hover:text-rose-700 transition">
+            <span class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-sm">🔔</span>
+              <span>รอบค้างบันทึก</span>
+            </span>
+            <span id="sidebarOverdueBadge" class="hidden px-2 py-0.5 rounded-full text-xs font-bold bg-rose-500 text-white">0</span>
+          </button>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto justify-start sm:justify-end">
-        <div class="hidden xl:flex items-center gap-2 px-4 py-2 rounded-full bg-sky-50 border border-sky-200 text-sm font-mono font-bold text-sky-700">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="liveClock">--:--:--</span>
-        </div>
-
-        <!-- Global Alert Bell -->
-        <button onclick="openOverdueModal()" class="relative px-3 sm:px-3.5 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-semibold text-sm flex items-center gap-1.5 transition">
-          <span>🔔</span>
-          <span class="hidden sm:inline">แจ้งเตือน</span>
-          <span id="overdueBadge" class="hidden px-2 py-0.5 text-xs font-bold rounded-full bg-rose-500 text-white">0</span>
-        </button>
-
-        <!-- View Switch -->
-        <button onclick="switchView('monitor')" id="navMonitor" class="px-3 sm:px-3.5 py-2 rounded-2xl bg-sky-400 hover:bg-sky-500 text-white font-semibold text-sm shadow-sm shadow-sky-200 transition">
-          🩺 เฝ้าระวัง
-        </button>
-        <button onclick="switchView('registry')" id="navRegistry" class="px-3 sm:px-3.5 py-2 rounded-2xl bg-white hover:bg-sky-50 border border-sky-200 text-slate-700 font-semibold text-sm transition">
-          🗂️ ทะเบียน
-        </button>
-        <button onclick="switchView('assessment')" id="navAssessment" class="px-3 sm:px-3.5 py-2 rounded-2xl bg-white hover:bg-sky-50 border border-sky-200 text-slate-700 font-semibold text-sm transition">
-          📚 ประเมิน
-        </button>
-
-        <!-- Quick Scan Sticker -->
-        <button onclick="openScannerModal()" class="px-3 sm:px-3.5 py-2 rounded-2xl bg-violet-400 hover:bg-violet-500 text-white font-semibold text-sm flex items-center gap-1 shadow-sm shadow-violet-200 transition">
-          <span>📷</span><span>สแกน</span>
-        </button>
-
-        <!-- Admin Button -->
-        <button onclick="openAdminGate()" class="px-3 sm:px-3.5 py-2 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-semibold text-sm transition">
-          ⚙️ Admin
+      <!-- Sidebar Footer: Admin -->
+      <div class="p-3.5 border-t border-sky-100/80">
+        <button onclick="openAdminGate(); closeMobileSidebar();" class="w-full flex items-center justify-between px-4 py-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold text-sm transition">
+          <span class="flex items-center gap-2"><span>⚙️</span><span>ตั้งค่าผู้ดูแลระบบ</span></span>
+          <span class="text-xs text-amber-700 font-semibold">Admin</span>
         </button>
       </div>
-    </div>
-  </header>
+    </aside>
 
-  <!-- Main Container -->
-  <main class="max-w-7xl mx-auto px-3 sm:px-4 py-5 sm:py-6">
+    <!-- RIGHT MAIN COLUMN -->
+    <div class="flex-1 min-w-0 flex flex-col">
 
-    <!-- ==================== VIEW 1: ACTIVE MONITORING ==================== -->
-    <section id="viewMonitor" class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+      <!-- TOP ACTIVE HEADER -->
+      <header class="sticky top-0 z-20 bg-white/80 backdrop-blur-md border-b border-white/80 shadow-sm shadow-sky-100/50 no-print">
+        <div class="px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <!-- Toggle Sidebar Button (Always visible on both Desktop & Mobile) -->
+            <button onclick="toggleSidebar()" title="เปิด/ซ่อนแถบเมนูด้านซ้าย" class="w-10 h-10 rounded-2xl bg-white hover:bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center shadow-sm shrink-0 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <!-- Active Topic Indicator -->
+            <div id="topTopicIcon" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-400 text-white flex items-center justify-center text-xl shadow-sm shrink-0">🩺</div>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-sky-600 truncate">หัวข้อที่เปิดใช้งานอยู่ • <span id="topTopicCategory">เฝ้าระวังอาการ</span></div>
+              <h1 id="topTopicTitle" class="font-extrabold text-base sm:text-xl text-slate-800 truncate leading-tight">เฝ้าระวังภาวะน้ำตาลในเลือดต่ำ</h1>
+            </div>
+          </div>
 
-      <!-- Left Sidebar: Active Patients -->
-      <aside class="lg:col-span-3 space-y-4 no-print">
-        <div class="pastel-card rounded-3xl p-4">
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="font-bold text-base text-sky-800">ผู้ป่วยเฝ้าระวัง (<span id="activeCount">0</span>)</h2>
-            <button onclick="openPatientModal()" class="px-3.5 py-1.5 rounded-xl bg-sky-400 hover:bg-sky-500 text-white font-semibold text-sm shadow-sm shadow-sky-200 transition">
-              + เพิ่มผู้ป่วย
+          <!-- Top Right Quick Status -->
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-sky-100 text-sm font-mono font-bold text-sky-700 shadow-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="liveClock">--:--:--</span>
+            </div>
+            <button onclick="openOverdueModal()" title="แจ้งเตือนรอบค้างบันทึก" class="relative w-10 h-10 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-600 flex items-center justify-center text-lg shadow-sm transition">
+              <span>🔔</span>
+              <span id="overdueBadge" class="hidden absolute -top-1.5 -right-1.5 px-1.5 py-0.5 text-[11px] font-extrabold rounded-full bg-rose-500 text-white shadow-sm">0</span>
+            </button>
+            <button onclick="openScannerModal()" title="สแกนสติ๊กเกอร์ AI" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-violet-400 to-fuchsia-400 hover:from-violet-500 hover:to-fuchsia-500 text-white flex items-center justify-center text-lg shadow-sm transition">
+              📷
             </button>
           </div>
-          <input id="searchActive" oninput="renderActiveList()" type="text" placeholder="🔍 ค้นหา ชื่อ / HN / AN..."
-            class="w-full mb-3 px-4 py-2.5 rounded-2xl bg-sky-50/70 border border-sky-200 text-base text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-sky-400 transition" />
-          <div id="activePatientList" class="space-y-2.5 max-h-[45vh] lg:max-h-[65vh] overflow-y-auto pr-1"></div>
         </div>
-      </aside>
+      </header>
 
-      <!-- Right Workspace -->
-      <div class="lg:col-span-9 space-y-5">
-        <div id="noPatientState" class="pastel-card rounded-3xl p-10 sm:p-12 text-center space-y-3">
-          <div class="mx-auto rounded-full bg-sky-100 flex items-center justify-center text-4xl p-4 w-20 h-20">🩺</div>
-          <h3 class="text-xl font-bold text-slate-800">ยังไม่ได้เลือกผู้ป่วย</h3>
-          <p class="text-base text-slate-500">เลือกผู้ป่วยจากด้านซ้าย หรือกด "เพิ่มผู้ป่วย" / "สแกน" เพื่อเริ่มบันทึกได้เลยครับ</p>
-        </div>
+      <!-- MAIN WORKSPACE CONTENT -->
+      <main class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto">
 
-        <div id="patientWorkspace" class="hidden space-y-5">
-          <!-- Critical Readmit Hypo Banner -->
-          <div id="readmitHypoBanner" class="hidden rounded-3xl p-4 sm:p-5 bg-rose-50 border-2 border-rose-300 pulse-rose flex items-start gap-3">
-            <span class="text-3xl">🚨</span>
-            <div>
-              <h4 class="font-bold text-rose-700 text-base sm:text-lg">คำเตือนวิกฤต: ผู้ป่วยกลับมา Admit ซ้ำ และมีประวัติภาวะน้ำตาลในเลือดต่ำ!</h4>
-              <p class="text-sm sm:text-base text-rose-600 mt-1">โปรดเฝ้าระวังภาวะ Hypoglycemia ซ้ำอย่างใกล้ชิด ตรวจสอบการรับประทานอาหาร แผนการฉีดอินซูลิน และติดตาม CBG ตามรอบอย่างเคร่งครัด</p>
+        <!-- ==================== VIEW 1: ACTIVE MONITORING ==================== -->
+        <section id="viewMonitor" class="space-y-5">
+          <div id="noPatientState" class="pastel-card rounded-3xl p-10 sm:p-12 text-center space-y-3">
+            <div class="mx-auto rounded-full bg-sky-100 flex items-center justify-center text-4xl p-4 w-20 h-20">🩺</div>
+            <h3 class="text-xl font-bold text-slate-800">ยังไม่ได้เลือกผู้ป่วย</h3>
+            <p class="text-base text-slate-500">เลือกผู้ป่วยจากแถบด้านซ้าย หรือกด "เพิ่มผู้ป่วยใหม่" / "สแกนสติ๊กเกอร์ AI" เพื่อเริ่มบันทึกได้เลยครับ</p>
+            <div class="flex justify-center gap-3 pt-2">
+              <button onclick="openPatientModal()" class="px-5 py-2.5 rounded-2xl bg-sky-400 hover:bg-sky-500 text-white font-bold text-sm shadow-sm">+ เพิ่มผู้ป่วยใหม่</button>
+              <button onclick="openScannerModal()" class="px-5 py-2.5 rounded-2xl bg-violet-400 hover:bg-violet-500 text-white font-bold text-sm shadow-sm">📷 สแกนสติ๊กเกอร์</button>
             </div>
           </div>
 
-          <!-- Overdue Alert Banner for Current Patient -->
-          <div id="patientOverdueBanner" class="hidden rounded-3xl p-4 bg-amber-50 border-2 border-amber-200 flex flex-wrap items-center justify-between gap-3 no-print">
-            <div class="flex items-center gap-2.5 text-amber-900 text-base font-semibold">
-              <span class="text-2xl">⏰</span>
-              <span id="patientOverdueText"></span>
-            </div>
-            <button onclick="quickRecordOverdue()" class="px-4 py-2 rounded-2xl bg-amber-400 hover:bg-amber-500 text-white font-bold text-sm shadow-sm transition">
-              บันทึกทันที
-            </button>
-          </div>
-
-          <!-- Patient Header Card -->
-          <div class="pastel-card rounded-3xl p-5 sm:p-6">
-            <div class="flex flex-wrap items-start justify-between gap-4">
+          <div id="patientWorkspace" class="hidden space-y-5">
+            <!-- Critical Readmit Hypo Banner -->
+            <div id="readmitHypoBanner" class="hidden rounded-3xl p-4 sm:p-5 bg-rose-50 border-2 border-rose-300 pulse-rose flex items-start gap-3">
+              <span class="text-3xl">🚨</span>
               <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <h2 id="ptName" class="text-xl sm:text-2xl font-bold text-slate-800">-</h2>
-                  <span id="ptAgeBadge" class="px-3 py-1 rounded-full text-sm font-semibold bg-sky-100 text-sky-800 border border-sky-200"></span>
-                  <span id="ptLevelBadge" class="px-3 py-1 rounded-full text-sm font-bold"></span>
-                  <span id="ptReadmitBadge" class="hidden px-3 py-1 rounded-full text-sm font-bold bg-amber-100 text-amber-800 border border-amber-200">Admit ซ้ำ</span>
-                </div>
-                <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2.5 text-sm sm:text-base text-slate-600">
-                  <span>HN: <strong id="ptHN" class="text-slate-900">-</strong></span>
-                  <span>AN: <strong id="ptAN" class="text-slate-900">-</strong></span>
-                  <span>เริ่มประเมิน: <strong id="ptStartDateTime" class="text-sky-700">-</strong></span>
-                  <span>DDX: <strong id="ptDDX" class="text-sky-700">-</strong></span>
-                  <span>โรคประจำตัว: <strong id="ptUnderlying" class="text-slate-800">-</strong></span>
-                  <span>เบาหวาน: <strong id="ptDmType" class="text-violet-700">-</strong></span>
-                </div>
-                <div id="ptRiskTags" class="flex flex-wrap gap-2 mt-3"></div>
-              </div>
-
-              <div class="flex flex-wrap gap-2 no-print w-full sm:w-auto">
-                <button onclick="openAssessmentForCurrentPatient()" class="px-3.5 py-2 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-semibold text-sm transition">📚 ประเมินความรู้</button>
-                <button onclick="copyHandover()" class="px-3.5 py-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 font-semibold text-sm transition">📋 คัดลอกส่งเวร</button>
-                <button onclick="window.print()" class="px-3.5 py-2 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-semibold text-sm transition">🖨️ พิมพ์</button>
-                <button onclick="openPatientModal(currentPatientId)" class="px-3.5 py-2 rounded-2xl bg-violet-50 hover:bg-violet-100 border border-violet-200 text-violet-700 font-semibold text-sm transition">✏️ แก้ไข</button>
-                <button onclick="openDischargeModal()" class="px-3.5 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-sm font-bold transition">
-                  🚪 จำหน่าย
-                </button>
+                <h4 class="font-bold text-rose-700 text-base sm:text-lg">คำเตือนวิกฤต: ผู้ป่วยกลับมา Admit ซ้ำ และมีประวัติภาวะน้ำตาลในเลือดต่ำ!</h4>
+                <p class="text-sm sm:text-base text-rose-600 mt-1">โปรดเฝ้าระวังภาวะ Hypoglycemia ซ้ำอย่างใกล้ชิด ตรวจสอบการรับประทานอาหาร แผนการฉีดอินซูลิน และติดตาม CBG ตามรอบอย่างเคร่งครัด</p>
               </div>
             </div>
 
-            <!-- KPI Strip -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-5 border-t border-sky-100">
-              <div class="rounded-2xl bg-sky-50/80 border border-sky-100 p-3.5">
-                <div class="text-xs sm:text-sm text-sky-700 font-semibold">DTX ล่าสุด</div>
-                <div id="kpiDtx" class="text-lg sm:text-xl font-bold text-slate-900 mt-1">-</div>
+            <!-- Overdue Alert Banner -->
+            <div id="patientOverdueBanner" class="hidden rounded-3xl p-4 bg-amber-50/95 border-2 border-amber-200 flex flex-wrap items-center justify-between gap-3 no-print shadow-sm">
+              <div class="flex items-center gap-2.5 text-amber-900 text-sm sm:text-base font-semibold">
+                <span class="text-2xl">⏰</span>
+                <span id="patientOverdueText"></span>
               </div>
-              <div class="rounded-2xl bg-emerald-50/80 border border-emerald-100 p-3.5">
-                <div class="text-xs sm:text-sm text-emerald-700 font-semibold">บันทึกวันนี้</div>
-                <div id="kpiTodayLogs" class="text-lg sm:text-xl font-bold text-emerald-700 mt-1">0 รอบ</div>
-              </div>
-              <div class="rounded-2xl bg-pink-50/70 border border-pink-100 p-3.5">
-                <div class="text-xs sm:text-sm text-pink-700 font-semibold">ภาวะน้ำตาลต่ำขณะนอน รพ.</div>
-                <div id="kpiHypoStatus" class="text-sm sm:text-base font-bold mt-1.5">-</div>
-              </div>
-              <div class="rounded-2xl bg-amber-50/80 border border-amber-100 p-3.5">
-                <div class="text-xs sm:text-sm text-amber-700 font-semibold">รอบเวลาค้างบันทึก</div>
-                <div id="kpiOverdue" class="text-lg sm:text-xl font-bold text-slate-800 mt-1">0</div>
-              </div>
+              <button onclick="quickRecordOverdue()" class="px-4 py-2 rounded-2xl bg-amber-400 hover:bg-amber-500 text-white font-bold text-sm shadow-sm transition">
+                บันทึกทันที
+              </button>
             </div>
-          </div>
 
-          <!-- Monitoring Entry Form + Right CPG Management Panel -->
-          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 no-print">
-            <!-- Form Left -->
-            <div class="xl:col-span-7 pastel-card rounded-3xl p-5 sm:p-6 space-y-5">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="font-bold text-lg text-sky-800">📝 บันทึกการสังเกตอาการตามรอบเวลา</h3>
-                <span id="editingLogIndicator" class="hidden text-xs sm:text-sm px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-semibold">กำลังแก้ไขรายการเดิม</span>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Patient Header Card -->
+            <div class="pastel-card rounded-3xl p-5 sm:p-6">
+              <div class="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <label class="text-sm font-semibold text-slate-600 block mb-1.5">วันที่สังเกต</label>
-                  <input id="logDate" type="date" onchange="renderTimeSlotButtons()"
-                    class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/50 border border-sky-200 text-base text-slate-800 focus:bg-white focus:border-sky-400 focus:outline-none" />
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h2 id="ptName" class="text-xl sm:text-2xl font-extrabold text-slate-800">-</h2>
+                    <span id="ptAgeBadge" class="px-3 py-1 rounded-full text-sm font-semibold bg-sky-100 text-sky-800 border border-sky-200"></span>
+                    <span id="ptLevelBadge" class="px-3 py-1 rounded-full text-sm font-bold"></span>
+                    <span id="ptReadmitBadge" class="hidden px-3 py-1 rounded-full text-sm font-bold bg-amber-100 text-amber-800 border border-amber-200">Admit ซ้ำ</span>
+                  </div>
+                  <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2.5 text-sm sm:text-base text-slate-600">
+                    <span>HN: <strong id="ptHN" class="text-slate-900">-</strong></span>
+                    <span>AN: <strong id="ptAN" class="text-slate-900">-</strong></span>
+                    <span>เริ่มประเมิน: <strong id="ptStartDateTime" class="text-sky-700">-</strong></span>
+                    <span>DDX: <strong id="ptDDX" class="text-sky-700">-</strong></span>
+                    <span>โรคประจำตัว: <strong id="ptUnderlying" class="text-slate-800">-</strong></span>
+                    <span>เบาหวาน: <strong id="ptDmType" class="text-violet-700">-</strong></span>
+                  </div>
+                  <div id="ptRiskTags" class="flex flex-wrap gap-2 mt-3"></div>
                 </div>
-                <div>
-                  <label class="text-sm font-semibold text-slate-600 block mb-1.5">DTX / CBG (mg/dL)</label>
-                  <input id="logDtx" type="number" inputmode="decimal" oninput="onDtxInput()" placeholder="เช่น 95"
-                    class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/50 border border-sky-200 text-base text-slate-800 focus:bg-white focus:border-sky-400 focus:outline-none" />
-                </div>
-              </div>
 
-              <!-- Critical DTX <= 70 Alert -->
-              <div id="dtxCriticalAlert" class="hidden p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 text-rose-700 text-sm sm:text-base font-bold">
-                🚨 DTX ≤ 70 mg/dL! เข้าเกณฑ์ภาวะน้ำตาลในเลือดต่ำ กรุณาแก้ไขตาม CPG ทันทีและรายงานแพทย์
-              </div>
-
-              <!-- Time Slots -->
-              <div>
-                <label class="text-sm font-semibold text-slate-600 block mb-2">เลือกรอบเวลาที่สังเกต (น.)</label>
-                <div id="timeSlotButtons" class="flex flex-wrap gap-2"></div>
-                <input id="customTimeInput" type="text" placeholder="หรือระบุเวลาอื่น เช่น 04.30"
-                  class="mt-3 w-full sm:w-64 px-4 py-2 rounded-2xl bg-sky-50/50 border border-sky-200 text-base text-slate-800 focus:bg-white focus:border-sky-400 focus:outline-none" />
-              </div>
-
-              <!-- Checkboxes -->
-              <div>
-                <label class="text-sm font-semibold text-slate-600 block mb-2">ภาวะ / อาการที่ตรวจพบ</label>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm sm:text-base font-medium text-slate-800">
-                  <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-sky-50/60 border border-sky-100 cursor-pointer hover:border-sky-300 hover:bg-sky-50 transition">
-                    <input type="checkbox" id="chkPoorIntake" onchange="renderProtocolSuggestions()" class="accent-sky-500 w-5 h-5 rounded shrink-0" />
-                    <span>กินได้น้อย</span>
-                  </label>
-                  <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-sky-50/60 border border-sky-100 cursor-pointer hover:border-sky-300 hover:bg-sky-50 transition">
-                    <input type="checkbox" id="chkNpo" onchange="renderProtocolSuggestions()" class="accent-sky-500 w-5 h-5 rounded shrink-0" />
-                    <span>NPO (งดน้ำ/อาหาร)</span>
-                  </label>
-                  <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-amber-50/60 border border-amber-100 cursor-pointer hover:border-amber-300 hover:bg-amber-50 transition">
-                    <input type="checkbox" id="chkWarning" onchange="renderProtocolSuggestions()" class="accent-amber-500 w-5 h-5 rounded shrink-0" />
-                    <span>อาการเตือน</span>
-                  </label>
-                  <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-rose-50/60 border border-rose-100 cursor-pointer hover:border-rose-300 hover:bg-rose-50 transition">
-                    <input type="checkbox" id="chkNeuro" onchange="renderProtocolSuggestions()" class="accent-rose-500 w-5 h-5 rounded shrink-0" />
-                    <span>อาการสมอง</span>
-                  </label>
-                  <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-rose-50/60 border border-rose-100 cursor-pointer hover:border-rose-300 hover:bg-rose-50 transition">
-                    <input type="checkbox" id="chkDtxLow" onchange="renderProtocolSuggestions()" class="accent-rose-500 w-5 h-5 rounded shrink-0" />
-                    <span>DTX ≤ 100</span>
-                  </label>
-                  <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-violet-50/60 border border-violet-100 cursor-pointer hover:border-violet-300 hover:bg-violet-50 transition">
-                    <input type="checkbox" id="chkInsulinDelay" onchange="renderProtocolSuggestions()" class="accent-violet-500 w-5 h-5 rounded shrink-0" />
-                    <span>ฉีดยา >30 นาที</span>
-                  </label>
-                  <label class="sm:col-span-2 flex items-center gap-2.5 p-3 rounded-2xl bg-violet-50/60 border border-violet-100 cursor-pointer hover:border-violet-300 hover:bg-violet-50 transition">
-                    <input type="checkbox" id="chkInsulinHalf" onchange="renderProtocolSuggestions()" class="accent-violet-500 w-5 h-5 rounded shrink-0" />
-                    <span>ฉีดอินซูลินแล้วรับประทานอาหารได้ 1/2 ถาด</span>
-                  </label>
+                <div class="flex flex-wrap gap-2 no-print w-full sm:w-auto">
+                  <button onclick="openAssessmentForCurrentPatient()" class="px-3.5 py-2 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-semibold text-sm transition">📚 ประเมินความรู้</button>
+                  <button onclick="copyHandover()" class="px-3.5 py-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 font-semibold text-sm transition">📋 ส่งเวร</button>
+                  <button onclick="window.print()" class="px-3.5 py-2 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-semibold text-sm transition">🖨️ พิมพ์</button>
+                  <button onclick="openPatientModal(currentPatientId)" class="px-3.5 py-2 rounded-2xl bg-violet-50 hover:bg-violet-100 border border-violet-200 text-violet-700 font-semibold text-sm transition">✏️ แก้ไข</button>
+                  <button onclick="openDischargeModal()" class="px-3.5 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-sm font-bold transition">🚪 จำหน่าย</button>
                 </div>
               </div>
 
-              <!-- Management Text + Recorder Dropdown at the bottom of Management box -->
-              <div class="rounded-2xl bg-white border-2 border-sky-200 overflow-hidden shadow-inner shadow-sky-50">
-                <div class="px-4 py-2.5 bg-sky-50/90 border-b border-sky-100 flex items-center justify-between">
-                  <label class="text-sm font-bold text-sky-800">การแก้ไข / การพยาบาลที่ปฏิบัติ</label>
-                  <button type="button" onclick="clearManagementText()" class="text-sm text-slate-500 hover:text-rose-600 font-medium px-2">ล้างข้อความ</button>
+              <!-- KPI Strip -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-5 border-t border-sky-100">
+                <div class="rounded-2xl bg-sky-50/80 border border-sky-100 p-3.5">
+                  <div class="text-xs sm:text-sm text-sky-700 font-semibold">🩸 DTX ล่าสุด</div>
+                  <div id="kpiDtx" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">-</div>
                 </div>
-                <textarea id="logManagement" rows="4" placeholder="ติ๊กเลือกรายการจัดการจากช่องด้านขวา หรือพิมพ์รายละเอียดเพิ่มเติม..."
-                  class="w-full p-4 bg-transparent text-base text-slate-800 placeholder-slate-400 focus:outline-none"></textarea>
-                <!-- Recorder Dropdown placed at the tail of Management -->
-                <div class="px-4 py-3 bg-sky-50/60 border-t border-sky-100 flex flex-wrap items-center justify-between gap-2.5">
-                  <span class="text-sm font-semibold text-sky-800">✍️ ผู้บันทึก (ต่อท้ายการแก้ไข):</span>
-                  <select id="logRecorder"
-                    class="flex-1 min-w-[200px] px-3.5 py-2.5 rounded-xl bg-white border border-sky-200 text-base text-slate-800 focus:border-sky-400 focus:outline-none">
-                    <option value="">-- เลือกผู้บันทึก --</option>
-                  </select>
+                <div class="rounded-2xl bg-emerald-50/80 border border-emerald-100 p-3.5">
+                  <div class="text-xs sm:text-sm text-emerald-700 font-semibold">📋 บันทึกวันนี้</div>
+                  <div id="kpiTodayLogs" class="text-lg sm:text-xl font-extrabold text-emerald-700 mt-1">0 รอบ</div>
                 </div>
-              </div>
-
-              <div class="flex gap-3">
-                <button onclick="submitLog()" class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-400 hover:from-sky-500 hover:to-cyan-500 text-white font-bold text-base shadow-md shadow-sky-200 transition">
-                  💾 บันทึกข้อมูลลง Google Sheets
-                </button>
-                <button id="cancelEditLogBtn" onclick="resetLogForm()" class="hidden px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">
-                  ยกเลิกแก้ไข
-                </button>
+                <div class="rounded-2xl bg-pink-50/70 border border-pink-100 p-3.5">
+                  <div class="text-xs sm:text-sm text-pink-700 font-semibold">💗 น้ำตาลต่ำใน รพ.</div>
+                  <div id="kpiHypoStatus" class="text-sm sm:text-base font-bold mt-1.5">-</div>
+                </div>
+                <div class="rounded-2xl bg-amber-50/80 border border-amber-100 p-3.5">
+                  <div class="text-xs sm:text-sm text-amber-700 font-semibold">⏰ ค้างบันทึก</div>
+                  <div id="kpiOverdue" class="text-lg sm:text-xl font-extrabold text-slate-800 mt-1">0</div>
+                </div>
               </div>
             </div>
 
-            <!-- Right Panel: Dynamic CPG Protocol Guide -->
-            <div class="xl:col-span-5 pastel-card rounded-3xl p-5 sm:p-6 flex flex-col">
-              <div class="mb-3">
-                <h3 class="font-bold text-lg text-sky-800">📋 แนวทางการจัดการตามเกณฑ์ (CPG)</h3>
-                <p class="text-sm text-slate-500 mt-0.5">ติ๊กรายการที่ปฏิบัติ เพื่อเติมลงในช่อง "การแก้ไข" อัตโนมัติ</p>
+            <!-- Monitoring Form + Right CPG Panel -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 no-print">
+              <div class="xl:col-span-7 pastel-card rounded-3xl p-5 sm:p-6 space-y-5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h3 class="font-bold text-lg text-sky-900">📝 บันทึกการสังเกตอาการตามรอบเวลา</h3>
+                    <p class="text-xs text-slate-500">กรอกค่า DTX และเลือกอาการที่พบเพื่อดูแนวทาง CPG</p>
+                  </div>
+                  <span id="editingLogIndicator" class="hidden text-xs sm:text-sm px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-semibold">กำลังแก้ไขรายการเดิม</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="text-sm font-semibold text-slate-600 block mb-1.5">วันที่สังเกต</label>
+                    <input id="logDate" type="date" onchange="renderTimeSlotButtons()"
+                      class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/50 border border-sky-200 text-base text-slate-800 focus:bg-white focus:border-sky-400 focus:outline-none" />
+                  </div>
+                  <div>
+                    <label class="text-sm font-semibold text-slate-600 block mb-1.5">DTX / CBG (mg/dL)</label>
+                    <input id="logDtx" type="number" inputmode="decimal" oninput="onDtxInput()" placeholder="เช่น 95"
+                      class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/50 border border-sky-200 text-base text-slate-800 focus:bg-white focus:border-sky-400 focus:outline-none" />
+                  </div>
+                </div>
+
+                <div id="dtxCriticalAlert" class="hidden p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 text-rose-700 text-sm sm:text-base font-bold">
+                  🚨 DTX ≤ 70 mg/dL! เข้าเกณฑ์ภาวะน้ำตาลในเลือดต่ำ กรุณาแก้ไขตาม CPG ทันทีและรายงานแพทย์
+                </div>
+
+                <div>
+                  <label class="text-sm font-semibold text-slate-600 block mb-2">เลือกรอบเวลาที่สังเกต (น.)</label>
+                  <div id="timeSlotButtons" class="flex flex-wrap gap-2"></div>
+                  <input id="customTimeInput" type="text" placeholder="หรือระบุเวลาอื่น เช่น 04.30"
+                    class="mt-3 w-full sm:w-64 px-4 py-2 rounded-2xl bg-sky-50/50 border border-sky-200 text-base text-slate-800 focus:bg-white focus:border-sky-400 focus:outline-none" />
+                </div>
+
+                <div>
+                  <label class="text-sm font-semibold text-slate-600 block mb-2">ภาวะ / อาการที่ตรวจพบ</label>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm sm:text-base font-medium text-slate-800">
+                    <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-sky-50/60 border border-sky-100 cursor-pointer hover:border-sky-300 hover:bg-sky-50 transition">
+                      <input type="checkbox" id="chkPoorIntake" onchange="renderProtocolSuggestions()" class="accent-sky-500 w-5 h-5 rounded shrink-0" />
+                      <span>กินได้น้อย</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-sky-50/60 border border-sky-100 cursor-pointer hover:border-sky-300 hover:bg-sky-50 transition">
+                      <input type="checkbox" id="chkNpo" onchange="renderProtocolSuggestions()" class="accent-sky-500 w-5 h-5 rounded shrink-0" />
+                      <span>NPO (งดน้ำ/อาหาร)</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-amber-50/60 border border-amber-100 cursor-pointer hover:border-amber-300 hover:bg-amber-50 transition">
+                      <input type="checkbox" id="chkWarning" onchange="renderProtocolSuggestions()" class="accent-amber-500 w-5 h-5 rounded shrink-0" />
+                      <span>อาการเตือน</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-rose-50/60 border border-rose-100 cursor-pointer hover:border-rose-300 hover:bg-rose-50 transition">
+                      <input type="checkbox" id="chkNeuro" onchange="renderProtocolSuggestions()" class="accent-rose-500 w-5 h-5 rounded shrink-0" />
+                      <span>อาการสมอง</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-rose-50/60 border border-rose-100 cursor-pointer hover:border-rose-300 hover:bg-rose-50 transition">
+                      <input type="checkbox" id="chkDtxLow" onchange="renderProtocolSuggestions()" class="accent-rose-500 w-5 h-5 rounded shrink-0" />
+                      <span>DTX ≤ 100</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-violet-50/60 border border-violet-100 cursor-pointer hover:border-violet-300 hover:bg-violet-50 transition">
+                      <input type="checkbox" id="chkInsulinDelay" onchange="renderProtocolSuggestions()" class="accent-violet-500 w-5 h-5 rounded shrink-0" />
+                      <span>ฉีดยา >30 นาที</span>
+                    </label>
+                    <label class="sm:col-span-2 flex items-center gap-2.5 p-3 rounded-2xl bg-violet-50/60 border border-violet-100 cursor-pointer hover:border-violet-300 hover:bg-violet-50 transition">
+                      <input type="checkbox" id="chkInsulinHalf" onchange="renderProtocolSuggestions()" class="accent-violet-500 w-5 h-5 rounded shrink-0" />
+                      <span>ฉีดอินซูลินแล้วรับประทานอาหารได้ 1/2 ถาด</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Management + Recorder -->
+                <div class="rounded-2xl bg-white border-2 border-sky-200 overflow-hidden shadow-inner shadow-sky-50">
+                  <div class="px-4 py-2.5 bg-sky-50/90 border-b border-sky-100 flex items-center justify-between">
+                    <label class="text-sm font-bold text-sky-800">การแก้ไข / การพยาบาลที่ปฏิบัติ</label>
+                    <button type="button" onclick="clearManagementText()" class="text-sm text-slate-500 hover:text-rose-600 font-medium px-2">ล้างข้อความ</button>
+                  </div>
+                  <textarea id="logManagement" rows="4" placeholder="ติ๊กเลือกรายการจัดการจากช่องด้านขวา หรือพิมพ์รายละเอียดเพิ่มเติม..."
+                    class="w-full p-4 bg-transparent text-base text-slate-800 placeholder-slate-400 focus:outline-none"></textarea>
+                  <div class="px-4 py-3 bg-sky-50/60 border-t border-sky-100 flex flex-wrap items-center justify-between gap-2.5">
+                    <span class="text-sm font-semibold text-sky-800">✍️ ผู้บันทึก (ต่อท้ายการแก้ไข):</span>
+                    <select id="logRecorder"
+                      class="flex-1 min-w-[200px] px-3.5 py-2.5 rounded-xl bg-white border border-sky-200 text-base text-slate-800 focus:border-sky-400 focus:outline-none">
+                      <option value="">-- เลือกผู้บันทึก --</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="flex gap-3">
+                  <button onclick="submitLog()" class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-indigo-400 hover:from-sky-500 hover:to-indigo-500 text-white font-bold text-base shadow-md shadow-sky-200 transition">
+                    💾 บันทึกข้อมูลลง Google Sheets
+                  </button>
+                  <button id="cancelEditLogBtn" onclick="resetLogForm()" class="hidden px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">
+                    ยกเลิกแก้ไข
+                  </button>
+                </div>
               </div>
-              <div id="protocolSuggestions" class="space-y-3.5 flex-1 overflow-y-auto max-h-[620px] pr-1"></div>
+
+              <!-- Right CPG Guide -->
+              <div class="xl:col-span-5 pastel-card rounded-3xl p-5 sm:p-6 flex flex-col">
+                <div class="mb-3">
+                  <h3 class="font-bold text-lg text-pink-700">📋 แนวทางการจัดการ (CPG)</h3>
+                  <p class="text-xs sm:text-sm text-slate-500 mt-0.5">ติ๊กรายการที่ปฏิบัติ เพื่อเติมลงช่อง "การแก้ไข" อัตโนมัติ</p>
+                </div>
+                <div id="protocolSuggestions" class="space-y-3.5 flex-1 overflow-y-auto max-h-[620px] pr-1"></div>
+              </div>
+            </div>
+
+            <!-- Logs Table -->
+            <div class="pastel-card rounded-3xl p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-lg text-slate-800">📊 ตารางบันทึกการเฝ้าระวัง</h3>
+                <span id="logCountLabel" class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-bold text-sm">0 รายการ</span>
+              </div>
+              <div class="overflow-x-auto rounded-2xl border border-sky-100">
+                <table class="w-full text-sm sm:text-base text-left border-collapse min-w-[700px]">
+                  <thead>
+                    <tr class="bg-sky-50/90 border-b border-sky-100 text-sky-900 text-sm">
+                      <th class="py-3.5 px-3">ว/ด/ป</th>
+                      <th class="py-3.5 px-3">เวลา</th>
+                      <th class="py-3.5 px-2 text-center">กินน้อย</th>
+                      <th class="py-3.5 px-2 text-center">NPO</th>
+                      <th class="py-3.5 px-2 text-center">เตือน</th>
+                      <th class="py-3.5 px-2 text-center">สมอง</th>
+                      <th class="py-3.5 px-2 text-center">DTX</th>
+                      <th class="py-3.5 px-3">การแก้ไข &amp; ผู้บันทึก</th>
+                      <th class="py-3.5 px-3 text-right no-print">จัดการ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="logsTableBody" class="divide-y divide-sky-100 bg-white/80"></tbody>
+                </table>
+              </div>
             </div>
           </div>
+        </section>
 
-          <!-- Logs Table -->
+        <!-- ==================== VIEW 2: ALL PATIENTS REGISTRY ==================== -->
+        <section id="viewRegistry" class="hidden space-y-5">
           <div class="pastel-card rounded-3xl p-5 sm:p-6">
-            <div class="flex items-center justify-between mb-4">
-              <h3 class="font-bold text-lg text-slate-800">📊 ตารางบันทึกการเฝ้าระวัง</h3>
-              <span id="logCountLabel" class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-bold text-sm">0 รายการ</span>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div>
+                <h2 class="text-xl font-bold text-slate-800">🗂️ ทะเบียนผู้ป่วยทั้งหมดและประวัติย้อนหลัง</h2>
+                <p class="text-sm text-slate-500">เรียกดูข้อมูลบันทึกย้อนหลังได้แม้จำหน่ายออกไปแล้ว หรือรับเข้า Admit ใหม่ได้ทันที</p>
+              </div>
+              <div class="flex flex-wrap gap-2.5 w-full sm:w-auto">
+                <input id="registrySearch" oninput="renderRegistry()" type="text" placeholder="🔍 ค้นหา ชื่อ, HN, AN, DDX..."
+                  class="flex-1 sm:flex-initial px-4 py-2.5 rounded-2xl bg-sky-50/70 border border-sky-200 text-base text-slate-800 focus:bg-white focus:border-sky-400 focus:outline-none" />
+                <select id="registryFilter" onchange="renderRegistry()" class="px-4 py-2.5 rounded-2xl bg-sky-50/70 border border-sky-200 text-base text-slate-800 focus:bg-white focus:outline-none">
+                  <option value="all">ทั้งหมด</option>
+                  <option value="active">กำลัง Admit</option>
+                  <option value="discharged">จำหน่ายแล้ว</option>
+                  <option value="hypo">มีประวัติ Hypoglycemia</option>
+                </select>
+              </div>
             </div>
             <div class="overflow-x-auto rounded-2xl border border-sky-100">
-              <table class="w-full text-sm sm:text-base text-left border-collapse min-w-[700px]">
+              <table class="w-full text-sm sm:text-base text-left min-w-[760px]">
                 <thead>
                   <tr class="bg-sky-50/90 border-b border-sky-100 text-sky-900 text-sm">
-                    <th class="py-3.5 px-3">ว/ด/ป</th>
-                    <th class="py-3.5 px-3">เวลา</th>
-                    <th class="py-3.5 px-2 text-center">กินน้อย</th>
-                    <th class="py-3.5 px-2 text-center">NPO</th>
-                    <th class="py-3.5 px-2 text-center">เตือน</th>
-                    <th class="py-3.5 px-2 text-center">สมอง</th>
-                    <th class="py-3.5 px-2 text-center">DTX</th>
-                    <th class="py-3.5 px-3">การแก้ไข &amp; ผู้บันทึก</th>
-                    <th class="py-3.5 px-3 text-right no-print">จัดการ</th>
+                    <th class="py-3.5 px-3">ชื่อ-สกุล / อายุ</th>
+                    <th class="py-3.5 px-3">HN / AN</th>
+                    <th class="py-3.5 px-3">DDX / โรคประจำตัว / Level</th>
+                    <th class="py-3.5 px-3">สถานะ</th>
+                    <th class="py-3.5 px-3">น้ำตาลต่ำ</th>
+                    <th class="py-3.5 px-3 text-center">จำนวนบันทึก</th>
+                    <th class="py-3.5 px-3 text-right">การดำเนินการ</th>
                   </tr>
                 </thead>
-                <tbody id="logsTableBody" class="divide-y divide-sky-100 bg-white/80"></tbody>
+                <tbody id="registryTableBody" class="divide-y divide-sky-100 bg-white/80"></tbody>
               </table>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- ==================== VIEW 2: ALL PATIENTS REGISTRY ==================== -->
-    <section id="viewRegistry" class="hidden space-y-5">
-      <div class="pastel-card rounded-3xl p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <div>
-            <h2 class="text-xl font-bold text-slate-800">🗂️ ทะเบียนผู้ป่วยทั้งหมดและประวัติย้อนหลัง</h2>
-            <p class="text-sm text-slate-500">เรียกดูข้อมูลบันทึกย้อนหลังได้แม้จำหน่ายออกไปแล้ว หรือรับเข้า Admit ใหม่ได้ทันที</p>
-          </div>
-          <div class="flex flex-wrap gap-2.5 w-full sm:w-auto">
-            <input id="registrySearch" oninput="renderRegistry()" type="text" placeholder="🔍 ค้นหา ชื่อ, HN, AN, DDX..."
-              class="flex-1 sm:flex-initial px-4 py-2.5 rounded-2xl bg-sky-50/70 border border-sky-200 text-base text-slate-800 focus:bg-white focus:border-sky-400 focus:outline-none" />
-            <select id="registryFilter" onchange="renderRegistry()" class="px-4 py-2.5 rounded-2xl bg-sky-50/70 border border-sky-200 text-base text-slate-800 focus:bg-white focus:outline-none">
-              <option value="all">ทั้งหมด</option>
-              <option value="active">กำลัง Admit</option>
-              <option value="discharged">จำหน่ายแล้ว</option>
-              <option value="hypo">มีประวัติ Hypoglycemia</option>
-            </select>
-          </div>
-        </div>
-        <div class="overflow-x-auto rounded-2xl border border-sky-100">
-          <table class="w-full text-sm sm:text-base text-left min-w-[760px]">
-            <thead>
-              <tr class="bg-sky-50/90 border-b border-sky-100 text-sky-900 text-sm">
-                <th class="py-3.5 px-3">ชื่อ-สกุล / อายุ</th>
-                <th class="py-3.5 px-3">HN / AN</th>
-                <th class="py-3.5 px-3">DDX / โรคประจำตัว / Level</th>
-                <th class="py-3.5 px-3">สถานะ</th>
-                <th class="py-3.5 px-3">น้ำตาลต่ำ</th>
-                <th class="py-3.5 px-3 text-center">จำนวนบันทึก</th>
-                <th class="py-3.5 px-3 text-right">การดำเนินการ</th>
-              </tr>
-            </thead>
-            <tbody id="registryTableBody" class="divide-y divide-sky-100 bg-white/80"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+        <!-- ==================== VIEW 3: DIABETES KNOWLEDGE ASSESSMENT ==================== -->
+        <section id="viewAssessment" class="hidden space-y-5">
+          <div class="pastel-card rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div>
+                <h2 class="text-xl font-bold text-slate-800">📚 แบบประเมินความรู้เกี่ยวกับโรคเบาหวาน</h2>
+                <p class="text-sm text-slate-500">บันทึกผลประเมินก่อน-หลังกิจกรรมการเรียนรู้ ระดับความพึงพอใจ และข้อเสนอแนะ</p>
+              </div>
+              <div class="flex flex-wrap gap-2.5 w-full sm:w-auto">
+                <input id="asmSearch" oninput="renderAssessmentList()" type="text" placeholder="🔍 ค้นหาชื่อผู้ป่วย / ญาติ..."
+                  class="flex-1 sm:flex-initial px-4 py-2.5 rounded-2xl bg-sky-50/70 border border-sky-200 text-base text-slate-800 focus:bg-white focus:border-sky-400 focus:outline-none" />
+                <button onclick="openAssessmentModal()" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-sky-400 to-indigo-400 hover:from-sky-500 hover:to-indigo-500 text-white font-bold text-base shadow-md shadow-sky-200 transition">
+                  + ทำแบบประเมินใหม่
+                </button>
+              </div>
+            </div>
 
-    <!-- ==================== VIEW 3: DIABETES KNOWLEDGE ASSESSMENT ==================== -->
-    <section id="viewAssessment" class="hidden space-y-5">
-      <div class="pastel-card rounded-3xl p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <div>
-            <h2 class="text-xl font-bold text-slate-800">📚 แบบประเมินความรู้เกี่ยวกับโรคเบาหวาน</h2>
-            <p class="text-sm text-slate-500">บันทึกผลประเมินก่อน-หลังกิจกรรมการเรียนรู้ ระดับความพึงพอใจ และข้อเสนอแนะ</p>
+            <div class="overflow-x-auto rounded-2xl border border-sky-100">
+              <table class="w-full text-sm sm:text-base text-left min-w-[740px]">
+                <thead>
+                  <tr class="bg-sky-50/90 border-b border-sky-100 text-sky-900 text-sm">
+                    <th class="py-3.5 px-3">ผู้ป่วย / ญาติ</th>
+                    <th class="py-3.5 px-3">ข้อมูลผู้ประเมิน</th>
+                    <th class="py-3.5 px-3">ระยะเวลาเป็นเบาหวาน</th>
+                    <th class="py-3.5 px-3 text-center">คะแนนก่อน</th>
+                    <th class="py-3.5 px-3 text-center">คะแนนหลัง</th>
+                    <th class="py-3.5 px-3">ความพึงพอใจ</th>
+                    <th class="py-3.5 px-3 text-right">จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="assessmentTableBody" class="divide-y divide-sky-100 bg-white/80"></tbody>
+              </table>
+            </div>
           </div>
-          <div class="flex flex-wrap gap-2.5 w-full sm:w-auto">
-            <input id="asmSearch" oninput="renderAssessmentList()" type="text" placeholder="🔍 ค้นหาชื่อผู้ป่วย / ญาติ..."
-              class="flex-1 sm:flex-initial px-4 py-2.5 rounded-2xl bg-sky-50/70 border border-sky-200 text-base text-slate-800 focus:bg-white focus:border-sky-400 focus:outline-none" />
-            <button onclick="openAssessmentModal()" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-400 hover:from-sky-500 hover:to-cyan-500 text-white font-bold text-base shadow-md shadow-sky-200 transition">
-              + ทำแบบประเมินใหม่
-            </button>
-          </div>
-        </div>
-
-        <div class="overflow-x-auto rounded-2xl border border-sky-100">
-          <table class="w-full text-sm sm:text-base text-left min-w-[740px]">
-            <thead>
-              <tr class="bg-sky-50/90 border-b border-sky-100 text-sky-900 text-sm">
-                <th class="py-3.5 px-3">ผู้ป่วย / ญาติ</th>
-                <th class="py-3.5 px-3">ข้อมูลผู้ประเมิน</th>
-                <th class="py-3.5 px-3">ระยะเวลาเป็นเบาหวาน</th>
-                <th class="py-3.5 px-3 text-center">คะแนนก่อน</th>
-                <th class="py-3.5 px-3 text-center">คะแนนหลัง</th>
-                <th class="py-3.5 px-3">ความพึงพอใจ</th>
-                <th class="py-3.5 px-3 text-right">จัดการ</th>
-              </tr>
-            </thead>
-            <tbody id="assessmentTableBody" class="divide-y divide-sky-100 bg-white/80"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  </main>
+        </section>
+      </main>
+    </div>
+  </div>
 
   <!-- ==================== MODAL: DIABETES KNOWLEDGE ASSESSMENT ==================== -->
   <div id="assessmentModal" class="hidden fixed inset-0 z-50 bg-sky-950/40 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5 overflow-y-auto">
@@ -488,8 +573,6 @@
 
       <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-6">
         <input type="hidden" id="asmId" />
-
-        <!-- Section 1: Participant & Evaluator Info -->
         <div class="p-4 sm:p-5 rounded-2xl bg-sky-50/60 border border-sky-100 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="font-bold text-base text-sky-800">1. ข้อมูลผู้ร่วมกิจกรรมและผู้ประเมิน</h4>
@@ -497,7 +580,6 @@
               <option value="">-- ดึงชื่อจากรายชื่อผู้ป่วยในระบบ (ถ้ามี) --</option>
             </select>
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
               <label class="text-sm font-semibold text-slate-600 block mb-1">ชื่อ-สกุล (ผู้ป่วย) *</label>
@@ -510,7 +592,6 @@
                 class="w-full px-4 py-2.5 rounded-2xl bg-white border border-sky-200 text-base text-slate-800 focus:border-sky-400 focus:outline-none" />
             </div>
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <div>
               <label class="text-sm font-semibold text-slate-600 block mb-1">อายุ (ปี)</label>
@@ -529,7 +610,6 @@
               </div>
             </div>
           </div>
-
           <div>
             <label class="text-sm font-semibold text-slate-600 block mb-1.5">ระดับการศึกษา</label>
             <div class="flex flex-wrap gap-2 text-sm sm:text-base">
@@ -540,7 +620,6 @@
               <label class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white border border-sky-200 cursor-pointer hover:bg-sky-50"><input type="radio" name="asmEducation" value="ปริญญาตรีขึ้นไป" class="accent-sky-500 w-4 h-4" /> ปริญญาตรีขึ้นไป</label>
             </div>
           </div>
-
           <div>
             <label class="text-sm font-semibold text-slate-600 block mb-1.5">ระยะเวลาที่เป็นเบาหวาน</label>
             <div class="flex flex-wrap gap-2 text-sm sm:text-base">
@@ -552,7 +631,6 @@
           </div>
         </div>
 
-        <!-- Section 2: 12 Questions Table -->
         <div class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -564,7 +642,6 @@
               <span class="px-3.5 py-1.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700">หลัง: <span id="livePostScore">-</span>/12</span>
             </div>
           </div>
-
           <div class="overflow-x-auto rounded-2xl border-2 border-sky-100">
             <table class="w-full text-sm sm:text-base text-left border-collapse min-w-[600px]">
               <thead>
@@ -585,7 +662,6 @@
           </div>
         </div>
 
-        <!-- Section 3: Satisfaction & Suggestions -->
         <div class="p-4 sm:p-5 rounded-2xl bg-pink-50/50 border border-pink-100 space-y-4">
           <h4 class="font-bold text-base text-pink-800">3. ระดับความพึงพอใจ และข้อเสนอแนะ</h4>
           <div>
@@ -612,7 +688,7 @@
 
       <div class="px-5 sm:px-6 py-4 bg-sky-50/60 border-t border-sky-100 rounded-b-3xl flex justify-end gap-3">
         <button onclick="closeModal('assessmentModal')" class="px-5 py-2.5 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-semibold text-base">ยกเลิก</button>
-        <button onclick="submitAssessment()" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-400 hover:from-sky-500 hover:to-cyan-500 text-white font-bold text-base shadow-md shadow-sky-200">
+        <button onclick="submitAssessment()" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-sky-400 to-indigo-400 hover:from-sky-500 hover:to-indigo-500 text-white font-bold text-base shadow-md shadow-sky-200">
           💾 บันทึกแบบประเมิน
         </button>
       </div>
@@ -629,7 +705,6 @@
         </button>
       </div>
 
-      <!-- Readmit Detection Alert inside Modal -->
       <div id="modalReadmitAlert" class="hidden p-4 rounded-2xl border text-sm space-y-2"></div>
 
       <input type="hidden" id="editPatientId" />
@@ -769,14 +844,14 @@
 
       <div class="px-5 sm:px-6 py-4 bg-sky-50/60 border-t border-sky-100 rounded-b-3xl flex justify-end gap-3">
         <button type="button" onclick="closeModal('riskScreeningModal')" class="px-5 py-2.5 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-semibold text-base">ยกเลิก</button>
-        <button type="button" onclick="applyRiskScreening()" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-400 hover:from-sky-500 hover:to-cyan-500 text-white font-bold text-base shadow-md shadow-sky-200">
+        <button type="button" onclick="applyRiskScreening()" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-sky-400 to-indigo-400 hover:from-sky-500 hover:to-indigo-500 text-white font-bold text-base shadow-md shadow-sky-200">
           ✅ นำผลประเมินไปใช้
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL: AI STICKER SCANNER (NATIVE CAMERA) ==================== -->
+  <!-- ==================== MODAL: AI STICKER SCANNER ==================== -->
   <div id="scannerModal" class="hidden fixed inset-0 z-[60] bg-sky-950/35 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white border border-violet-100 shadow-2xl rounded-3xl w-full max-w-lg p-6 space-y-4 animate-pop-in">
       <div class="flex items-center justify-between">
@@ -878,7 +953,7 @@
   <script>
     // ==================== ตัวเชื่อม GitHub Pages -> Google Apps Script ====================
     // นำลิงก์ Web App (ลงท้ายด้วย /exec) จาก Google Apps Script มาวางแทนที่ข้อความด้านล่าง
-    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwvQI9g_HwB_7gzUE_5vLd7S5i5diHFOiQ_IZ4LxyAYryHtX29rZoB4AuA6sJeyu0XM/exec';
+    const GAS_API_URL = 'วางลิงก์_WEB_APP_URL_ที่นี่';
 
     if (typeof google === 'undefined' || !google.script) {
       window.google = {
@@ -916,7 +991,7 @@
       });
     }
 
-    // ==================== DIABETES KNOWLEDGE QUESTIONS ====================
+    // ==================== CONSTANTS ====================
     const DM_QUESTIONS = [
       { id: 1,  text: '1. โรคเบาหวานเป็นโรคที่ร่างกายมีน้ำตาลในเลือดสูงเกินกว่าปกติ', answer: 'ใช่' },
       { id: 2,  text: '2. อาการโรคเบาหวานที่พบบ่อย ได้แก่ ปัสสาวะบ่อย หิวน้ำมาก กินจุ หิวบ่อย ผอมลง', answer: 'ใช่' },
@@ -932,7 +1007,6 @@
       { id: 12, text: '12. หากผู้ที่เป็นโรคเบาหวานควบคุมอาหาร ออกกำลังกาย และใช้ยาเบาหวานได้ถูกต้อง จะทำให้ระดับน้ำตาลอยู่ในเกณฑ์ปกติได้', answer: 'ใช่' }
     ];
 
-    // ==================== RISK SCREENING ITEMS (7 ITEMS) ====================
     const RISK_SCREENING_ITEMS = [
       { id: 1, text: 'Age ≥ 65 ปี', score: 5 },
       { id: 2, text: 'Insulin use / ยากิน (DM): ได้รับยาฉีด Insulin ยากินเบาหวาน > 1 ชนิด / ได้รับยากลุ่ม Sulfonylureas / Glinide', score: 3 },
@@ -943,7 +1017,47 @@
       { id: 7, text: 'ประวัติปริมาณการรับประทานอาหารภายใน 1 สัปดาห์ : รับประทานอาหารได้ < 50% / รับประทานไม่ได้', score: 5 }
     ];
 
-    // ==================== MODERN POPUP & TOAST SYSTEM ====================
+    const VIEW_META = {
+      monitor:    { icon: '🩺', category: 'เฝ้าระวังอาการ', title: 'เฝ้าระวังภาวะน้ำตาลในเลือดต่ำ' },
+      registry:   { icon: '🗂️', category: 'ทะเบียนผู้ป่วย', title: 'ทะเบียนผู้ป่วยทั้งหมดและประวัติย้อนหลัง' },
+      assessment: { icon: '📚', category: 'ประเมินความรู้', title: 'แบบประเมินความรู้เกี่ยวกับโรคเบาหวาน' }
+    };
+
+    // ==================== SIDEBAR CONTROLS ====================
+    function toggleSidebar() {
+      const sb = document.getElementById('appSidebar');
+      const bd = document.getElementById('sidebarBackdrop');
+      const isDesktop = window.innerWidth >= 1024;
+      if (isDesktop) {
+        const collapsed = sb.classList.toggle('sidebar-collapsed');
+        try { localStorage.setItem('hypo_sidebar_collapsed', collapsed ? '1' : '0'); } catch (e) {}
+      } else {
+        const isOpen = !sb.classList.contains('-translate-x-full');
+        if (isOpen) {
+          sb.classList.add('-translate-x-full');
+          bd.classList.add('hidden');
+        } else {
+          sb.classList.remove('-translate-x-full');
+          bd.classList.remove('hidden');
+        }
+      }
+    }
+
+    function closeMobileSidebar() {
+      if (window.innerWidth < 1024) {
+        document.getElementById('appSidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebarBackdrop').classList.add('hidden');
+      }
+    }
+
+    function togglePatientSublist() {
+      const list = document.getElementById('sidebarPatientSublist');
+      const chev = document.getElementById('sublistChevron');
+      const isHidden = list.classList.toggle('hidden');
+      chev.style.transform = isHidden ? 'rotate(-90deg)' : 'rotate(0deg)';
+    }
+
+    // ==================== TOAST & POPUP ====================
     function showToast(type, title, message = '', duration = 3500) {
       const themes = {
         success: { bg: 'bg-emerald-50/95 border-emerald-200', iconBg: 'bg-emerald-100 text-emerald-600', icon: '✅', titleCol: 'text-emerald-900', msgCol: 'text-emerald-700' },
@@ -1042,6 +1156,19 @@
       document.getElementById('dcDate').value = getTodayStr();
       buildAssessmentQuestionsTable();
       startClock();
+
+      try {
+        if (window.innerWidth >= 1024 && localStorage.getItem('hypo_sidebar_collapsed') === '1') {
+          document.getElementById('appSidebar').classList.add('sidebar-collapsed');
+        }
+      } catch (e) {}
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          ['assessmentModal','patientModal','riskScreeningModal','scannerModal','dischargeModal','historyModal','overdueModal','adminModal'].forEach(id => closeModal(id));
+        }
+      });
+
       loadData();
       setInterval(updateOverdueIndicators, 30000);
     });
@@ -1063,13 +1190,10 @@
           hideLoading();
           renderAll();
 
-          // แจ้งเตือนอัตโนมัติทันทีเมื่อเปิดแอป หากมีผู้ป่วยที่ยังไม่ได้รับการประเมินตามรอบ
           const totalOverdue = appData.patients
             .filter(p => p.status === 'active')
             .reduce((sum, p) => sum + getOverdueSlotsForPatient(p.id).length, 0);
-          if (totalOverdue > 0) {
-            openOverdueModal();
-          }
+          if (totalOverdue > 0) openOverdueModal();
         })
         .withFailureHandler(err => {
           hideLoading();
@@ -1082,17 +1206,14 @@
       const d = new Date();
       return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
     }
-
     function getNowTimeStr() {
       const d = new Date();
       return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
     }
-
     function startClock() {
       const tick = () => {
-        const now = new Date();
         const el = document.getElementById('liveClock');
-        if (el) el.textContent = now.toLocaleTimeString('th-TH', { hour12: false });
+        if (el) el.textContent = new Date().toLocaleTimeString('th-TH', { hour12: false });
       };
       tick();
       setInterval(tick, 1000);
@@ -1103,12 +1224,19 @@
       document.getElementById('viewRegistry').classList.toggle('hidden', view !== 'registry');
       document.getElementById('viewAssessment').classList.toggle('hidden', view !== 'assessment');
 
-      const activeCls = 'px-3 sm:px-3.5 py-2 rounded-2xl bg-sky-400 hover:bg-sky-500 text-white font-semibold text-sm shadow-sm shadow-sky-200 transition';
-      const idleCls = 'px-3 sm:px-3.5 py-2 rounded-2xl bg-white hover:bg-sky-50 border border-sky-200 text-slate-700 font-semibold text-sm transition';
+      const activeCls = 'flex-1 flex items-center justify-between px-3.5 py-2.5 rounded-2xl font-bold text-sm transition nav-item-active';
+      const idleCls = 'flex-1 flex items-center justify-between px-3.5 py-2.5 rounded-2xl font-bold text-sm transition nav-item-idle';
+      const activeFull = 'w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl font-bold text-sm transition nav-item-active';
+      const idleFull = 'w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl font-bold text-sm transition nav-item-idle';
 
       document.getElementById('navMonitor').className = view === 'monitor' ? activeCls : idleCls;
-      document.getElementById('navRegistry').className = view === 'registry' ? activeCls : idleCls;
-      document.getElementById('navAssessment').className = view === 'assessment' ? activeCls : idleCls;
+      document.getElementById('navRegistry').className = view === 'registry' ? activeFull : idleFull;
+      document.getElementById('navAssessment').className = view === 'assessment' ? activeFull : idleFull;
+
+      const meta = VIEW_META[view] || VIEW_META.monitor;
+      document.getElementById('topTopicIcon').textContent = meta.icon;
+      document.getElementById('topTopicCategory').textContent = meta.category;
+      document.getElementById('topTopicTitle').textContent = meta.title;
 
       if (view === 'registry') renderRegistry();
       if (view === 'assessment') renderAssessmentList();
@@ -1117,6 +1245,9 @@
     function renderAll() {
       renderActiveList();
       renderRecorderDropdown();
+      document.getElementById('sidebarTotalCount').textContent = appData.patients.length;
+      document.getElementById('sidebarAsmCount').textContent = (appData.assessments || []).length;
+
       const activePts = appData.patients.filter(p => p.status === 'active');
       if (currentPatientId && !activePts.some(p => p.id === currentPatientId)) {
         currentPatientId = activePts.length ? activePts[0].id : null;
@@ -1143,18 +1274,18 @@
       if (keepVal) sel.value = keepVal;
     }
 
-    // ==================== ACTIVE LIST ====================
+    // ==================== ACTIVE PATIENT LIST (IN SIDEBAR) ====================
     function renderActiveList() {
       const q = (document.getElementById('searchActive').value || '').toLowerCase();
       const active = appData.patients.filter(p => p.status === 'active');
-      document.getElementById('activeCount').textContent = active.length;
+      document.getElementById('sidebarActiveCount').textContent = active.length;
       const filtered = active.filter(p =>
         (p.name + ' ' + p.hn + ' ' + p.an + ' ' + p.ddx + ' ' + (p.underlyingDisease || '') + ' ' + (p.dmType || '')).toLowerCase().includes(q)
       );
 
       const box = document.getElementById('activePatientList');
       if (!filtered.length) {
-        box.innerHTML = '<div class="text-sm text-slate-400 text-center py-6">ไม่มีรายชื่อผู้ป่วย</div>';
+        box.innerHTML = '<div class="text-xs text-slate-400 text-center py-4">ไม่มีรายชื่อผู้ป่วย</div>';
         return;
       }
 
@@ -1163,16 +1294,16 @@
         const isSelected = p.id === currentPatientId;
         return `
           <div onclick="selectPatient('${p.id}')"
-            class="p-3.5 rounded-2xl cursor-pointer transition border ${isSelected ? 'bg-sky-100/80 border-sky-300 shadow-sm' : 'bg-white border-sky-100 hover:border-sky-300 hover:bg-sky-50/50'}">
-            <div class="flex items-center justify-between gap-2">
-              <div class="font-bold text-base text-slate-800 truncate">${esc(p.name)}</div>
-              ${overdue.length ? `<span class="px-2 py-0.5 text-xs font-bold rounded-full bg-rose-400 text-white">${overdue.length}!</span>` : ''}
+            class="p-2.5 rounded-2xl cursor-pointer transition border ${isSelected ? 'bg-sky-100/90 border-sky-300 shadow-sm' : 'bg-white/90 border-sky-100 hover:border-sky-300 hover:bg-sky-50/70'}">
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="font-bold text-sm text-slate-800 truncate">${esc(p.name)}</div>
+              ${overdue.length ? `<span class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-rose-500 text-white shrink-0">${overdue.length}!</span>` : ''}
             </div>
-            <div class="text-sm text-slate-500 mt-0.5">HN: ${esc(p.hn)} ${p.age ? '• ' + esc(p.age) + ' ปี' : ''}</div>
-            <div class="flex items-center gap-1.5 mt-2 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${levelColor(p.riskLevel)}">${esc(p.riskLevel)}</span>
-              ${p.dmType ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-100 text-violet-700 border border-violet-200">${esc(p.dmType)}</span>` : ''}
-              ${p.prevHypoHistory ? '<span class="px-2.5 py-0.5 rounded-full text-xs bg-rose-100 text-rose-700 border border-rose-200 font-semibold">🚨 เคย Hypo</span>' : ''}
+            <div class="text-xs text-slate-500 mt-0.5 truncate">HN: ${esc(p.hn)} ${p.age ? '• ' + esc(p.age) + ' ปี' : ''}</div>
+            <div class="flex items-center gap-1 mt-1.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${levelColor(p.riskLevel)}">${esc(p.riskLevel)}</span>
+              ${p.dmType ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-violet-100 text-violet-700">${esc(p.dmType)}</span>` : ''}
+              ${p.prevHypoHistory ? '<span class="px-2 py-0.5 rounded-full text-[11px] bg-rose-100 text-rose-700 font-semibold">🚨 Hypo</span>' : ''}
             </div>
           </div>`;
       }).join('');
@@ -1181,8 +1312,10 @@
     function selectPatient(id) {
       currentPatientId = id;
       resetLogForm();
+      switchView('monitor');
       renderActiveList();
       renderWorkspace();
+      closeMobileSidebar();
     }
 
     function levelColor(lvl) {
@@ -1209,13 +1342,12 @@
       document.getElementById('ptHN').textContent = pt.hn || '-';
       document.getElementById('ptAN').textContent = pt.an || '-';
       document.getElementById('ptStartDateTime').textContent = pt.startDate
-        ? `${pt.startDate}${pt.startTime ? ' เวลา ' + pt.startTime + ' น.' : ''}`
-        : '-';
+        ? `${pt.startDate}${pt.startTime ? ' เวลา ' + pt.startTime + ' น.' : ''}` : '-';
       document.getElementById('ptDDX').textContent = pt.ddx || '-';
       document.getElementById('ptUnderlying').textContent = pt.underlyingDisease || '-';
       document.getElementById('ptDmType').textContent = pt.dmType || '-';
       document.getElementById('ptRiskTags').innerHTML = (pt.riskFactors || []).map(r =>
-        `<span class="px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sm font-medium text-sky-800">${esc(r)}</span>`
+        `<span class="px-3 py-1 rounded-full bg-pink-50 border border-pink-200 text-xs sm:text-sm font-medium text-pink-700"># ${esc(r)}</span>`
       ).join('');
 
       const ptLogs = appData.logs.filter(l => l.patientId === pt.id).sort((a,b) => (b.date + b.timeSlot).localeCompare(a.date + a.timeSlot));
@@ -1228,8 +1360,8 @@
       hypoEl.className = pt.hypoDuringStay === 'เกิด' ? 'text-sm sm:text-base font-bold mt-1.5 text-rose-600' : 'text-sm sm:text-base font-bold mt-1.5 text-emerald-600';
 
       const overdue = getOverdueSlotsForPatient(pt.id);
-      document.getElementById('kpiOverdue').textContent = overdue.length;
-      document.getElementById('kpiOverdue').className = overdue.length ? 'text-lg sm:text-xl font-bold text-rose-500 mt-1' : 'text-lg sm:text-xl font-bold text-slate-800 mt-1';
+      document.getElementById('kpiOverdue').textContent = overdue.length + ' รอบ';
+      document.getElementById('kpiOverdue').className = overdue.length ? 'text-lg sm:text-xl font-extrabold text-rose-500 mt-1' : 'text-lg sm:text-xl font-extrabold text-slate-800 mt-1';
 
       const ob = document.getElementById('patientOverdueBanner');
       if (overdue.length) {
@@ -1248,15 +1380,10 @@
 
     function renderTimeSlotButtons() {
       const dateVal = document.getElementById('logDate').value || getTodayStr();
-      const recordedToday = appData.logs
-        .filter(l => l.patientId === currentPatientId && l.date === dateVal)
-        .map(l => l.timeSlot);
-      const overdueSlotsOnDate = getOverdueSlotsForPatient(currentPatientId)
-        .filter(x => x.date === dateVal)
-        .map(x => x.slot);
+      const recordedToday = appData.logs.filter(l => l.patientId === currentPatientId && l.date === dateVal).map(l => l.timeSlot);
+      const overdueSlotsOnDate = getOverdueSlotsForPatient(currentPatientId).filter(x => x.date === dateVal).map(x => x.slot);
 
-      const box = document.getElementById('timeSlotButtons');
-      box.innerHTML = (appData.settings.timeSlots || []).map(slot => {
+      document.getElementById('timeSlotButtons').innerHTML = (appData.settings.timeSlots || []).map(slot => {
         const isSel = selectedTimeSlot === slot;
         const isDone = recordedToday.includes(slot);
         const isLate = overdueSlotsOnDate.includes(slot);
@@ -1292,18 +1419,14 @@
       const val = Number(document.getElementById('logDtx').value);
       const hasVal = document.getElementById('logDtx').value !== '';
       document.getElementById('dtxCriticalAlert').classList.toggle('hidden', !(hasVal && val <= 70));
-      if (hasVal && val <= 100) {
-        document.getElementById('chkDtxLow').checked = true;
-      }
+      if (hasVal && val <= 100) document.getElementById('chkDtxLow').checked = true;
       renderProtocolSuggestions();
     }
 
     function getActiveProtocolKeys() {
       const keys = [];
       const dtxRaw = document.getElementById('logDtx').value.trim();
-      if (dtxRaw !== '' && !isNaN(Number(dtxRaw)) && Number(dtxRaw) <= 70) {
-        keys.push('hypoMild', 'hypoSevere', 'hypoNonDm');
-      }
+      if (dtxRaw !== '' && !isNaN(Number(dtxRaw)) && Number(dtxRaw) <= 70) keys.push('hypoMild', 'hypoSevere', 'hypoNonDm');
       if (document.getElementById('chkPoorIntake').checked) keys.push('poorIntake');
       if (document.getElementById('chkNpo').checked) keys.push('npo');
       if (document.getElementById('chkWarning').checked) keys.push('warningSign');
@@ -1326,8 +1449,7 @@
       box.innerHTML = activeKeys.map(k => {
         const p = appData.protocols.find(x => x.key === k);
         if (!p) return '';
-        let cardCls = 'bg-sky-50/70 border-sky-200';
-        let titleCls = 'text-sky-900';
+        let cardCls = 'bg-sky-50/70 border-sky-200', titleCls = 'text-sky-900';
         if (k === 'hypoSevere') { cardCls = 'bg-rose-50/90 border-2 border-rose-300'; titleCls = 'text-rose-800'; }
         else if (k === 'hypoMild') { cardCls = 'bg-amber-50/90 border-2 border-amber-300'; titleCls = 'text-amber-900'; }
         else if (k === 'hypoNonDm') { cardCls = 'bg-yellow-50/80 border border-yellow-300'; titleCls = 'text-yellow-900'; }
@@ -1343,7 +1465,7 @@
                 const checked = currentText.includes(item);
                 return `
                   <label class="flex items-start gap-2.5 text-sm text-slate-800 cursor-pointer hover:text-sky-900 bg-white/95 p-2.5 rounded-xl border border-slate-200/80">
-                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleProtocolItem(this, '${escAttr(item)}')" class="mt-1 accent-sky-500 w-4 h-4 shrink-0" />
+                    <input type="checkbox" ${checked ? 'checked' : ''} data-item="${esc(item)}" onchange="toggleProtocolItemByRef(this)" class="mt-1 accent-sky-500 w-4 h-4 shrink-0" />
                     <span>${esc(item)}</span>
                   </label>`;
               }).join('')}
@@ -1352,7 +1474,8 @@
       }).join('');
     }
 
-    function toggleProtocolItem(el, item) {
+    function toggleProtocolItemByRef(el) {
+      const item = el.getAttribute('data-item') || '';
       const ta = document.getElementById('logManagement');
       let lines = ta.value.split('\n').map(s => s.trim()).filter(Boolean);
       const bullet = '- ' + item;
@@ -1369,7 +1492,7 @@
       renderProtocolSuggestions();
     }
 
-    // ==================== SAVE / EDIT LOG ====================
+    // ==================== SAVE / EDIT / DELETE LOG ====================
     function submitLog() {
       if (!currentPatientId) return;
       const customTime = document.getElementById('customTimeInput').value.trim();
@@ -1465,14 +1588,12 @@
         showCancel: true, confirmText: 'ยืนยันลบ', inputMode: true, inputType: 'password', inputPlaceholder: 'กรอกรหัส PIN'
       });
       if (pin === null) return;
-      if (pin !== appData.settings.adminPin) {
-        return showToast('error', 'รหัส PIN ไม่ถูกต้อง', 'กรุณาลองใหม่อีกครั้ง');
-      }
+      if (pin !== appData.settings.adminPin) return showToast('error', 'รหัส PIN ไม่ถูกต้อง', 'กรุณาลองใหม่อีกครั้ง');
       showLoading('กำลังลบรายการ...');
-      google.script.run.withSuccessHandler(data => {
-        appData = data; hideLoading(); renderAll();
-        showToast('success', 'ลบรายการสำเร็จ');
-      }).deleteLog(logId);
+      google.script.run
+        .withSuccessHandler(data => { appData = data; hideLoading(); renderAll(); showToast('success', 'ลบรายการสำเร็จ'); })
+        .withFailureHandler(err => { hideLoading(); showPopup({ type: 'error', title: 'ลบไม่สำเร็จ', message: err.message }); })
+        .deleteLog(logId);
     }
 
     function renderLogsTable(logs) {
@@ -1508,34 +1629,23 @@
 
     // ==================== DIABETES KNOWLEDGE ASSESSMENT ====================
     function buildAssessmentQuestionsTable() {
-      const tbody = document.getElementById('asmQuestionsBody');
-      tbody.innerHTML = DM_QUESTIONS.map(q => `
+      document.getElementById('asmQuestionsBody').innerHTML = DM_QUESTIONS.map(q => `
         <tr class="hover:bg-sky-50/40 transition">
           <td class="py-3 px-4 border-r border-sky-100 text-slate-800">${q.text}</td>
-          <td class="py-3 px-2 text-center bg-amber-50/20">
-            <input type="radio" name="pre_q${q.id}" value="ใช่" onchange="updateAssessmentScores()" class="accent-amber-500 w-5 h-5 cursor-pointer" />
-          </td>
-          <td class="py-3 px-2 text-center bg-amber-50/20 border-r border-sky-100">
-            <input type="radio" name="pre_q${q.id}" value="ไม่ใช่" onchange="updateAssessmentScores()" class="accent-amber-500 w-5 h-5 cursor-pointer" />
-          </td>
-          <td class="py-3 px-2 text-center bg-emerald-50/20">
-            <input type="radio" name="post_q${q.id}" value="ใช่" onchange="updateAssessmentScores()" class="accent-emerald-500 w-5 h-5 cursor-pointer" />
-          </td>
-          <td class="py-3 px-2 text-center bg-emerald-50/20">
-            <input type="radio" name="post_q${q.id}" value="ไม่ใช่" onchange="updateAssessmentScores()" class="accent-emerald-500 w-5 h-5 cursor-pointer" />
-          </td>
+          <td class="py-3 px-2 text-center bg-amber-50/20"><input type="radio" name="pre_q${q.id}" value="ใช่" onchange="updateAssessmentScores()" class="accent-amber-500 w-5 h-5 cursor-pointer" /></td>
+          <td class="py-3 px-2 text-center bg-amber-50/20 border-r border-sky-100"><input type="radio" name="pre_q${q.id}" value="ไม่ใช่" onchange="updateAssessmentScores()" class="accent-amber-500 w-5 h-5 cursor-pointer" /></td>
+          <td class="py-3 px-2 text-center bg-emerald-50/20"><input type="radio" name="post_q${q.id}" value="ใช่" onchange="updateAssessmentScores()" class="accent-emerald-500 w-5 h-5 cursor-pointer" /></td>
+          <td class="py-3 px-2 text-center bg-emerald-50/20"><input type="radio" name="post_q${q.id}" value="ไม่ใช่" onchange="updateAssessmentScores()" class="accent-emerald-500 w-5 h-5 cursor-pointer" /></td>
         </tr>`).join('');
     }
 
     function populateAsmPatientDropdown() {
-      const sel = document.getElementById('asmPatientSelect');
-      sel.innerHTML = '<option value="">-- ดึงชื่อจากรายชื่อผู้ป่วยในระบบ (ถ้ามี) --</option>' +
+      document.getElementById('asmPatientSelect').innerHTML = '<option value="">-- ดึงชื่อจากรายชื่อผู้ป่วยในระบบ (ถ้ามี) --</option>' +
         appData.patients.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (HN: ${esc(p.hn)})</option>`).join('');
     }
 
     function onSelectAsmPatient() {
-      const pid = document.getElementById('asmPatientSelect').value;
-      const p = appData.patients.find(x => x.id === pid);
+      const p = appData.patients.find(x => x.id === document.getElementById('asmPatientSelect').value);
       if (p) {
         document.getElementById('asmPatientName').value = p.name || '';
         document.getElementById('asmAge').value = p.age || '';
@@ -1545,23 +1655,14 @@
     function openAssessmentForCurrentPatient() {
       if (!currentPatientId) return openAssessmentModal();
       const existing = (appData.assessments || []).find(a => a.patientId === currentPatientId);
-      if (existing) {
-        openAssessmentModal(existing.id);
-      } else {
-        const p = appData.patients.find(x => x.id === currentPatientId);
-        openAssessmentModal(null, p);
-      }
+      if (existing) openAssessmentModal(existing.id);
+      else openAssessmentModal(null, appData.patients.find(x => x.id === currentPatientId));
     }
 
     function openAssessmentModal(editId = null, prefillPatient = null) {
       populateAsmPatientDropdown();
       document.getElementById('asmId').value = editId || '';
-      document.getElementById('asmPatientSelect').value = '';
-      document.getElementById('asmPatientName').value = '';
-      document.getElementById('asmRelativeName').value = '';
-      document.getElementById('asmAge').value = '';
-      document.getElementById('asmSuggestion').value = '';
-
+      ['asmPatientSelect','asmPatientName','asmRelativeName','asmAge','asmSuggestion'].forEach(id => document.getElementById(id).value = '');
       document.querySelectorAll('input[name="asmGender"], input[name="asmEducation"], input[name="asmDuration"], input[name="asmSatisfaction"]').forEach(r => r.checked = false);
       DM_QUESTIONS.forEach(q => {
         document.querySelectorAll(`input[name="pre_q${q.id}"], input[name="post_q${q.id}"]`).forEach(r => r.checked = false);
@@ -1589,7 +1690,6 @@
         document.getElementById('asmPatientName').value = prefillPatient.name || '';
         document.getElementById('asmAge').value = prefillPatient.age || '';
       }
-
       updateAssessmentScores();
       document.getElementById('assessmentModal').classList.remove('hidden');
     }
@@ -1599,43 +1699,29 @@
       const el = document.querySelector(`input[name="${name}"][value="${val}"]`);
       if (el) el.checked = true;
     }
-
     function getRadio(name) {
       const el = document.querySelector(`input[name="${name}"]:checked`);
       return el ? el.value : '';
     }
 
     function updateAssessmentScores() {
-      let preAnswered = 0, preCorrect = 0;
-      let postAnswered = 0, postCorrect = 0;
-
+      let preA = 0, preC = 0, postA = 0, postC = 0;
       DM_QUESTIONS.forEach(q => {
-        const preVal = getRadio('pre_q' + q.id);
-        if (preVal) {
-          preAnswered++;
-          if (preVal === q.answer) preCorrect++;
-        }
-        const postVal = getRadio('post_q' + q.id);
-        if (postVal) {
-          postAnswered++;
-          if (postVal === q.answer) postCorrect++;
-        }
+        const pv = getRadio('pre_q' + q.id);
+        if (pv) { preA++; if (pv === q.answer) preC++; }
+        const qv = getRadio('post_q' + q.id);
+        if (qv) { postA++; if (qv === q.answer) postC++; }
       });
-
-      document.getElementById('livePreScore').textContent = preAnswered > 0 ? preCorrect : '-';
-      document.getElementById('livePostScore').textContent = postAnswered > 0 ? postCorrect : '-';
-      return {
-        preScore: preAnswered > 0 ? preCorrect : null,
-        postScore: postAnswered > 0 ? postCorrect : null
-      };
+      document.getElementById('livePreScore').textContent = preA > 0 ? preC : '-';
+      document.getElementById('livePostScore').textContent = postA > 0 ? postC : '-';
+      return { preScore: preA > 0 ? preC : null, postScore: postA > 0 ? postC : null };
     }
 
     function submitAssessment() {
       const patientName = document.getElementById('asmPatientName').value.trim();
       if (!patientName) return showToast('warning', 'กรุณาระบุชื่อผู้ป่วย', 'กรอกชื่อ-สกุลผู้ป่วยก่อนบันทึกแบบประเมิน');
 
-      const preAnswers = {};
-      const postAnswers = {};
+      const preAnswers = {}, postAnswers = {};
       DM_QUESTIONS.forEach(q => {
         const preV = getRadio('pre_q' + q.id);
         const postV = getRadio('post_q' + q.id);
@@ -1647,14 +1733,13 @@
       const payload = {
         id: document.getElementById('asmId').value || null,
         patientId: document.getElementById('asmPatientSelect').value || '',
-        patientName: patientName,
+        patientName,
         relativeName: document.getElementById('asmRelativeName').value.trim(),
         age: document.getElementById('asmAge').value.trim(),
         gender: getRadio('asmGender'),
         education: getRadio('asmEducation'),
         dmDuration: getRadio('asmDuration'),
-        preAnswers: preAnswers,
-        postAnswers: postAnswers,
+        preAnswers, postAnswers,
         preScore: scores.preScore,
         postScore: scores.postScore,
         satisfaction: getRadio('asmSatisfaction'),
@@ -1664,16 +1749,8 @@
       closeModal('assessmentModal');
       showLoading('กำลังบันทึกแบบประเมินความรู้...');
       google.script.run
-        .withSuccessHandler(data => {
-          appData = data;
-          hideLoading();
-          renderAll();
-          showToast('success', 'บันทึกแบบประเมินสำเร็จ', `ผู้ป่วย: ${patientName}`);
-        })
-        .withFailureHandler(err => {
-          hideLoading();
-          showPopup({ type: 'error', title: 'บันทึกไม่สำเร็จ', message: err.message });
-        })
+        .withSuccessHandler(data => { appData = data; hideLoading(); renderAll(); showToast('success', 'บันทึกแบบประเมินสำเร็จ', `ผู้ป่วย: ${patientName}`); })
+        .withFailureHandler(err => { hideLoading(); showPopup({ type: 'error', title: 'บันทึกไม่สำเร็จ', message: err.message }); })
         .saveAssessment(payload);
     }
 
@@ -1700,16 +1777,8 @@
             <div class="text-xs text-slate-500">${esc(a.education || '-')}</div>
           </td>
           <td class="py-3.5 px-3 text-sm text-slate-700">${esc(a.dmDuration || '-')}</td>
-          <td class="py-3.5 px-3 text-center">
-            <span class="px-3 py-1 rounded-full text-sm font-bold ${a.preScore !== null ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-400'}">
-              ${a.preScore !== null ? a.preScore + ' / 12' : 'ยังไม่ทำ'}
-            </span>
-          </td>
-          <td class="py-3.5 px-3 text-center">
-            <span class="px-3 py-1 rounded-full text-sm font-bold ${a.postScore !== null ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-400'}">
-              ${a.postScore !== null ? a.postScore + ' / 12' : 'ยังไม่ทำ'}
-            </span>
-          </td>
+          <td class="py-3.5 px-3 text-center"><span class="px-3 py-1 rounded-full text-sm font-bold ${a.preScore !== null ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-400'}">${a.preScore !== null ? a.preScore + ' / 12' : 'ยังไม่ทำ'}</span></td>
+          <td class="py-3.5 px-3 text-center"><span class="px-3 py-1 rounded-full text-sm font-bold ${a.postScore !== null ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-400'}">${a.postScore !== null ? a.postScore + ' / 12' : 'ยังไม่ทำ'}</span></td>
           <td class="py-3.5 px-3 text-sm">
             ${a.satisfaction ? `<span class="px-2.5 py-1 rounded-full bg-pink-50 border border-pink-200 text-pink-700 font-semibold">${esc(a.satisfaction)}</span>` : '<span class="text-slate-400">-</span>'}
             ${a.suggestion ? `<div class="text-xs text-slate-500 mt-1 truncate max-w-[180px]" title="${escAttr(a.suggestion)}">💬 ${esc(a.suggestion)}</div>` : ''}
@@ -1727,17 +1796,15 @@
         showCancel: true, confirmText: 'ยืนยันลบ', inputMode: true, inputType: 'password', inputPlaceholder: 'กรอกรหัส PIN'
       });
       if (pin === null) return;
-      if (pin !== appData.settings.adminPin) {
-        return showToast('error', 'รหัส PIN ไม่ถูกต้อง');
-      }
+      if (pin !== appData.settings.adminPin) return showToast('error', 'รหัส PIN ไม่ถูกต้อง');
       showLoading('กำลังลบแบบประเมิน...');
-      google.script.run.withSuccessHandler(data => {
-        appData = data; hideLoading(); renderAll();
-        showToast('success', 'ลบแบบประเมินเรียบร้อย');
-      }).deleteAssessment(asmId);
+      google.script.run
+        .withSuccessHandler(data => { appData = data; hideLoading(); renderAll(); showToast('success', 'ลบแบบประเมินเรียบร้อย'); })
+        .withFailureHandler(err => { hideLoading(); showPopup({ type: 'error', title: 'ลบไม่สำเร็จ', message: err.message }); })
+        .deleteAssessment(asmId);
     }
 
-    // ==================== OVERDUE ALERTS (START DATE/TIME AWARE) ====================
+    // ==================== OVERDUE ALERTS ====================
     function getOverdueSlotsForPatient(patientId) {
       const p = appData.patients.find(x => x.id === patientId);
       if (!p || p.status !== 'active') return [];
@@ -1766,13 +1833,9 @@
           const [h, m] = slot.split('.').map(Number);
           if (isNaN(h)) return;
           const slotMins = h * 60 + (m || 0);
-
           if (dStr === startDateStr && slotMins < startMins) return;
           if (dStr === todayStr && nowMins < (slotMins + grace)) return;
-
-          if (!recorded.includes(slot)) {
-            overdue.push({ date: dStr, slot: slot });
-          }
+          if (!recorded.includes(slot)) overdue.push({ date: dStr, slot: slot });
         });
         cur.setDate(cur.getDate() + 1);
       }
@@ -1784,8 +1847,11 @@
       let total = 0;
       active.forEach(p => { total += getOverdueSlotsForPatient(p.id).length; });
       const badge = document.getElementById('overdueBadge');
+      const sBadge = document.getElementById('sidebarOverdueBadge');
       badge.textContent = total;
+      sBadge.textContent = total;
       badge.classList.toggle('hidden', total === 0);
+      sBadge.classList.toggle('hidden', total === 0);
     }
 
     function openOverdueModal() {
@@ -1813,7 +1879,6 @@
 
     function jumpToOverdue(pid, dateStr, slot) {
       closeModal('overdueModal');
-      switchView('monitor');
       selectPatient(pid);
       document.getElementById('logDate').value = dateStr;
       selectTimeSlot(slot);
@@ -1855,8 +1920,7 @@
       const ageVal = Number(document.getElementById('fAge').value);
       const checkedRisks = Array.from(document.querySelectorAll('.fRisk:checked')).map(cb => cb.value);
 
-      const tbody = document.getElementById('riskScreeningBody');
-      tbody.innerHTML = RISK_SCREENING_ITEMS.map(item => {
+      document.getElementById('riskScreeningBody').innerHTML = RISK_SCREENING_ITEMS.map(item => {
         let autoYes = false;
         if (item.id === 1 && !isNaN(ageVal) && ageVal >= 65) autoYes = true;
         if (item.id === 2 && checkedRisks.includes('Insulin use')) autoYes = true;
@@ -1867,17 +1931,8 @@
           <tr class="hover:bg-sky-50/40 transition">
             <td class="py-3 px-3 text-center font-bold text-sky-800">${item.id}</td>
             <td class="py-3 px-3 text-slate-800">${item.text}</td>
-            <td class="py-3 px-2 text-center">
-              <label class="inline-flex items-center justify-center cursor-pointer">
-                <input type="radio" name="risk_q${item.id}" value="0" ${!autoYes ? 'checked' : ''} onchange="updateRiskScreeningScore()" class="accent-slate-400 w-5 h-5" />
-              </label>
-            </td>
-            <td class="py-3 px-2 text-center">
-              <label class="inline-flex items-center justify-center gap-1 cursor-pointer font-semibold text-sky-800">
-                <input type="radio" name="risk_q${item.id}" value="${item.score}" ${autoYes ? 'checked' : ''} onchange="updateRiskScreeningScore()" class="accent-sky-500 w-5 h-5" />
-                <span>(${item.score})</span>
-              </label>
-            </td>
+            <td class="py-3 px-2 text-center"><label class="inline-flex items-center justify-center cursor-pointer"><input type="radio" name="risk_q${item.id}" value="0" ${!autoYes ? 'checked' : ''} onchange="updateRiskScreeningScore()" class="accent-slate-400 w-5 h-5" /></label></td>
+            <td class="py-3 px-2 text-center"><label class="inline-flex items-center justify-center gap-1 cursor-pointer font-semibold text-sky-800"><input type="radio" name="risk_q${item.id}" value="${item.score}" ${autoYes ? 'checked' : ''} onchange="updateRiskScreeningScore()" class="accent-sky-500 w-5 h-5" /><span>(${item.score})</span></label></td>
           </tr>`;
       }).join('');
 
@@ -1895,10 +1950,7 @@
       document.getElementById('riskTotalScore').textContent = total;
       const box = document.getElementById('riskSummaryBox');
       const resEl = document.getElementById('riskLevelResult');
-      const b1 = document.getElementById('badgeMild');
-      const b2 = document.getElementById('badgeModerate');
-      const b3 = document.getElementById('badgeSevere');
-
+      const b1 = document.getElementById('badgeMild'), b2 = document.getElementById('badgeModerate'), b3 = document.getElementById('badgeSevere');
       const idle = 'p-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-slate-500';
       b1.className = idle; b2.className = idle; b3.className = idle;
 
@@ -1928,7 +1980,6 @@
     function applyRiskScreening() {
       const { total, level } = updateRiskScreeningScore();
       document.getElementById('fLevel').value = level;
-
       const badge = document.getElementById('fRiskScoreBadge');
       badge.textContent = `✓ คัดกรองแล้ว: ได้ ${total} คะแนน (${level})`;
       badge.classList.remove('hidden');
@@ -1951,13 +2002,11 @@
       const name = document.getElementById('fName').value.trim().toLowerCase();
       const hn = document.getElementById('fHN').value.trim().toLowerCase();
       const box = document.getElementById('modalReadmitAlert');
-
       if (!name && !hn) { box.classList.add('hidden'); matchedReadmitInfo = null; return; }
 
       const pastMatches = appData.patients.filter(p =>
         (hn && p.hn.toLowerCase() === hn) || (name && name.length >= 4 && p.name.toLowerCase() === name)
       );
-
       if (!pastMatches.length) { box.classList.add('hidden'); matchedReadmitInfo = null; return; }
 
       const hadHypo = pastMatches.some(p =>
@@ -1970,16 +2019,10 @@
       box.classList.remove('hidden');
       if (hadHypo) {
         box.className = 'p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 text-rose-700 text-sm space-y-2';
-        box.innerHTML = `
-          <div class="font-bold text-base">🚨 พบประวัติกลับมา Admit ซ้ำ และเคยมีภาวะน้ำตาลในเลือดต่ำ!</div>
-          <div>ผู้ป่วยรายนี้เคยรักษา (HN: ${esc(latest.hn)}) และมีประวัติ Hypoglycemia ระบบจะติดป้ายเตือนสีแดงให้เฝ้าระวังซ้ำ</div>
-          <button type="button" onclick="autofillFromMatched()" class="px-4 py-1.5 rounded-xl bg-rose-400 hover:bg-rose-500 text-white font-bold text-sm">ดึงข้อมูลเดิมมาเติม</button>`;
+        box.innerHTML = `<div class="font-bold text-base">🚨 พบประวัติกลับมา Admit ซ้ำ และเคยมีภาวะน้ำตาลในเลือดต่ำ!</div><div>ผู้ป่วยรายนี้เคยรักษา (HN: ${esc(latest.hn)}) และมีประวัติ Hypoglycemia</div><button type="button" onclick="autofillFromMatched()" class="px-4 py-1.5 rounded-xl bg-rose-400 hover:bg-rose-500 text-white font-bold text-sm">ดึงข้อมูลเดิมมาเติม</button>`;
       } else {
         box.className = 'p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-sm space-y-2';
-        box.innerHTML = `
-          <div class="font-bold text-base">⚠️ ผู้ป่วยเคยเข้ารับการรักษาในระบบ (กลับมา Admit ซ้ำ)</div>
-          <div>พบประวัติเดิม HN: ${esc(latest.hn)} (${esc(latest.name)})</div>
-          <button type="button" onclick="autofillFromMatched()" class="px-4 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-white font-bold text-sm">ดึงข้อมูลเดิมมาเติม</button>`;
+        box.innerHTML = `<div class="font-bold text-base">⚠️ ผู้ป่วยเคยเข้ารับการรักษาในระบบ (กลับมา Admit ซ้ำ)</div><div>พบประวัติเดิม HN: ${esc(latest.hn)} (${esc(latest.name)})</div><button type="button" onclick="autofillFromMatched()" class="px-4 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-white font-bold text-sm">ดึงข้อมูลเดิมมาเติม</button>`;
       }
     }
 
@@ -1994,9 +2037,7 @@
       document.getElementById('fUnderlying').value = p.underlyingDisease || '';
       document.getElementById('fDmType').value = p.dmType || '';
       document.querySelectorAll('.fRisk').forEach(cb => {
-        if ((p.riskFactors || []).includes(cb.value) || (matchedReadmitInfo.prevHypoHistory && cb.value === 'Hx. Hypoglycemia')) {
-          cb.checked = true;
-        }
+        if ((p.riskFactors || []).includes(cb.value) || (matchedReadmitInfo.prevHypoHistory && cb.value === 'Hx. Hypoglycemia')) cb.checked = true;
       });
       showToast('info', 'ดึงข้อมูลเดิมเรียบร้อย');
     }
@@ -2011,8 +2052,7 @@
       const risks = Array.from(document.querySelectorAll('.fRisk:checked')).map(cb => cb.value);
 
       const payload = {
-        id: editId || null,
-        name,
+        id: editId || null, name,
         age: document.getElementById('fAge').value.trim(),
         hn,
         an: document.getElementById('fAN').value.trim(),
@@ -2031,17 +2071,20 @@
 
       closeModal('patientModal');
       showLoading('กำลังบันทึกข้อมูลผู้ป่วย...');
-      google.script.run.withSuccessHandler(data => {
-        appData = data;
-        if (!editId) {
-          const newest = appData.patients[appData.patients.length - 1];
-          if (newest) currentPatientId = newest.id;
-        }
-        hideLoading();
-        switchView('monitor');
-        renderAll();
-        showToast('success', editId ? 'อัปเดตข้อมูลผู้ป่วยสำเร็จ' : 'เพิ่มผู้ป่วยใหม่สำเร็จ', name);
-      }).savePatient(payload);
+      google.script.run
+        .withSuccessHandler(data => {
+          appData = data;
+          if (!editId) {
+            const newest = appData.patients[appData.patients.length - 1];
+            if (newest) currentPatientId = newest.id;
+          }
+          hideLoading();
+          switchView('monitor');
+          renderAll();
+          showToast('success', editId ? 'อัปเดตข้อมูลผู้ป่วยสำเร็จ' : 'เพิ่มผู้ป่วยใหม่สำเร็จ', name);
+        })
+        .withFailureHandler(err => { hideLoading(); showPopup({ type: 'error', title: 'บันทึกไม่สำเร็จ', message: err.message }); })
+        .savePatient(payload);
     }
 
     // ==================== DISCHARGE ====================
@@ -2058,13 +2101,10 @@
       const note = document.getElementById('dcNote').value.trim();
       closeModal('dischargeModal');
       showLoading('กำลังอัปเดตสถานะจำหน่าย...');
-      google.script.run.withSuccessHandler(data => {
-        appData = data;
-        currentPatientId = null;
-        hideLoading();
-        renderAll();
-        showToast('success', 'จำหน่ายผู้ป่วยเรียบร้อย', `สถานะ: ${type}`);
-      }).dischargePatient(currentPatientId, type, date, note);
+      google.script.run
+        .withSuccessHandler(data => { appData = data; currentPatientId = null; hideLoading(); renderAll(); showToast('success', 'จำหน่ายผู้ป่วยเรียบร้อย', `สถานะ: ${type}`); })
+        .withFailureHandler(err => { hideLoading(); showPopup({ type: 'error', title: 'จำหน่ายไม่สำเร็จ', message: err.message }); })
+        .dischargePatient(currentPatientId, type, date, note);
     }
 
     // ==================== REGISTRY ====================
@@ -2090,10 +2130,7 @@
         const count = appData.logs.filter(l => l.patientId === p.id).length;
         return `
           <tr class="hover:bg-sky-50/50 transition">
-            <td class="py-3.5 px-3">
-              <div class="font-bold text-slate-800">${esc(p.name)}</div>
-              <div class="text-sm text-slate-500">${p.age ? 'อายุ ' + esc(p.age) + ' ปี' : '-'}</div>
-            </td>
+            <td class="py-3.5 px-3"><div class="font-bold text-slate-800">${esc(p.name)}</div><div class="text-sm text-slate-500">${p.age ? 'อายุ ' + esc(p.age) + ' ปี' : '-'}</div></td>
             <td class="py-3.5 px-3 text-sm text-slate-700">HN: <strong>${esc(p.hn)}</strong><br/><span class="text-slate-500">AN: ${esc(p.an || '-')}</span></td>
             <td class="py-3.5 px-3 text-sm text-slate-700">
               <div>${esc(p.ddx || '-')}</div>
@@ -2103,11 +2140,7 @@
                 ${p.dmType ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-100 text-violet-700 border border-violet-200">${esc(p.dmType)}</span>` : ''}
               </div>
             </td>
-            <td class="py-3.5 px-3 text-sm">
-              ${p.status === 'active'
-                ? '<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-semibold">กำลัง Admit</span>'
-                : `<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold">${esc(p.dischargeType || 'จำหน่ายแล้ว')}</span><div class="text-xs text-slate-500 mt-1">${esc(p.dischargeDate)}</div>`}
-            </td>
+            <td class="py-3.5 px-3 text-sm">${p.status === 'active' ? '<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-semibold">กำลัง Admit</span>' : `<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold">${esc(p.dischargeType || 'จำหน่ายแล้ว')}</span><div class="text-xs text-slate-500 mt-1">${esc(p.dischargeDate)}</div>`}</td>
             <td class="py-3.5 px-3 text-sm">${p.hypoDuringStay === 'เกิด' ? '<span class="text-rose-600 font-bold">⚠️ เกิด</span>' : '<span class="text-slate-400">ไม่เกิด</span>'}</td>
             <td class="py-3.5 px-3 text-center font-bold text-sky-700 text-base">${count}</td>
             <td class="py-3.5 px-3 text-right whitespace-nowrap space-x-1.5">
@@ -2127,17 +2160,13 @@
         box.innerHTML = '<div class="text-center py-10 text-slate-400 text-base">ไม่มีรายการบันทึก</div>';
       } else {
         box.innerHTML = `<div class="rounded-2xl border border-sky-100 overflow-x-auto"><table class="w-full text-left border-collapse min-w-[520px]">
-          <thead><tr class="bg-sky-50 border-b border-sky-100 text-sky-900 text-sm">
-            <th class="p-3">ว/ด/ป</th><th class="p-3">เวลา</th><th class="p-3">DTX</th><th class="p-3">การแก้ไข &amp; ผู้บันทึก</th>
-          </tr></thead>
-          <tbody class="divide-y divide-sky-100">
-            ${logs.map(l => `<tr>
-              <td class="p-3 whitespace-nowrap text-slate-700">${esc(l.date)}</td>
-              <td class="p-3 whitespace-nowrap font-bold text-sky-700">${esc(l.timeSlot)} น.</td>
-              <td class="p-3 font-bold ${l.dtx && Number(l.dtx)<=70 ? 'text-rose-600' : 'text-slate-900'}">${esc(l.dtx || '-')}</td>
-              <td class="p-3"><div class="whitespace-pre-line text-slate-800">${esc(l.managementText || '-')}</div><div class="text-sm text-sky-700 font-semibold mt-1">— ผู้บันทึก: ${esc(l.recorder || '-')}</div></td>
-            </tr>`).join('')}
-          </tbody></table></div>`;
+          <thead><tr class="bg-sky-50 border-b border-sky-100 text-sky-900 text-sm"><th class="p-3">ว/ด/ป</th><th class="p-3">เวลา</th><th class="p-3">DTX</th><th class="p-3">การแก้ไข &amp; ผู้บันทึก</th></tr></thead>
+          <tbody class="divide-y divide-sky-100">${logs.map(l => `<tr>
+            <td class="p-3 whitespace-nowrap text-slate-700">${esc(l.date)}</td>
+            <td class="p-3 whitespace-nowrap font-bold text-sky-700">${esc(l.timeSlot)} น.</td>
+            <td class="p-3 font-bold ${l.dtx && Number(l.dtx)<=70 ? 'text-rose-600' : 'text-slate-900'}">${esc(l.dtx || '-')}</td>
+            <td class="p-3"><div class="whitespace-pre-line text-slate-800">${esc(l.managementText || '-')}</div><div class="text-sm text-sky-700 font-semibold mt-1">— ผู้บันทึก: ${esc(l.recorder || '-')}</div></td>
+          </tr>`).join('')}</tbody></table></div>`;
       }
       document.getElementById('historyModal').classList.remove('hidden');
     }
@@ -2155,7 +2184,7 @@
       checkReadmitMatch();
     }
 
-    // ==================== AI STICKER SCANNER (NATIVE CAMERA) ====================
+    // ==================== AI STICKER SCANNER ====================
     function openScannerModal(fromPatientModal) {
       if (!fromPatientModal) openPatientModal();
       document.getElementById('scanPreviewBox').classList.add('hidden');
@@ -2164,19 +2193,13 @@
         : '⚠️ ยังไม่ได้ตั้งค่า Gemini API Key ในเมนู Admin (สามารถกดปุ่ม "ตัวอย่าง" เพื่อทดสอบได้)';
       document.getElementById('scannerModal').classList.remove('hidden');
     }
-
-    function closeScannerModal() {
-      document.getElementById('scannerModal').classList.add('hidden');
-    }
+    function closeScannerModal() { document.getElementById('scannerModal').classList.add('hidden'); }
 
     function handleStickerUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = ev => {
-        processStickerBase64(ev.target.result, file.type || 'image/jpeg');
-        e.target.value = '';
-      };
+      reader.onload = ev => { processStickerBase64(ev.target.result, file.type || 'image/jpeg'); e.target.value = ''; };
       reader.readAsDataURL(file);
     }
 
@@ -2185,7 +2208,6 @@
       document.getElementById('scanPreviewBox').classList.remove('hidden');
       document.getElementById('scanStatus').textContent = '⏳ กำลังส่งภาพให้ AI อ่านข้อมูล...';
 
-      const base64Only = dataUrl.split(',')[1];
       google.script.run
         .withSuccessHandler(res => {
           applyScannedData(res);
@@ -2196,7 +2218,7 @@
           document.getElementById('scanStatus').textContent = '❌ ' + err.message;
           showToast('error', 'สแกนไม่สำเร็จ', err.message);
         })
-        .scanStickerWithGemini(base64Only, mimeType);
+        .scanStickerWithGemini(dataUrl.split(',')[1], mimeType);
     }
 
     function useDemoSticker() {
@@ -2220,9 +2242,7 @@
         showCancel: true, confirmText: 'เข้าสู่ระบบ', inputMode: true, inputType: 'password', inputPlaceholder: '••••'
       });
       if (pin === null) return;
-      if (pin !== appData.settings.adminPin) {
-        return showToast('error', 'รหัส PIN ไม่ถูกต้อง', 'ไม่สามารถเข้าสู่ระบบ Admin ได้');
-      }
+      if (pin !== appData.settings.adminPin) return showToast('error', 'รหัส PIN ไม่ถูกต้อง', 'ไม่สามารถเข้าสู่ระบบ Admin ได้');
       document.getElementById('adminModal').classList.remove('hidden');
       renderAdminTab('settings');
     }
@@ -2230,41 +2250,26 @@
     function renderAdminTab(tab) {
       ['settings', 'recorders', 'protocols', 'patients'].forEach(t => {
         const btn = document.getElementById('tabBtn_' + t);
-        if (btn) {
-          btn.className = t === tab
-            ? 'px-4 py-2 rounded-xl bg-amber-100 text-amber-900 border border-amber-200 text-sm font-bold'
-            : 'px-4 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-slate-700 text-sm font-semibold';
-        }
+        if (btn) btn.className = t === tab
+          ? 'px-4 py-2 rounded-xl bg-amber-100 text-amber-900 border border-amber-200 text-sm font-bold'
+          : 'px-4 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-slate-700 text-sm font-semibold';
       });
 
       const box = document.getElementById('adminTabContent');
       if (tab === 'settings') {
         box.innerHTML = `
           <div class="space-y-4 text-sm sm:text-base">
-            <div>
-              <label class="text-slate-600 font-semibold block mb-1">รหัส Admin PIN</label>
-              <input id="admPin" value="${esc(appData.settings.adminPin)}" class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/50 border border-sky-200 text-slate-800" />
-            </div>
-            <div>
-              <label class="text-slate-600 font-semibold block mb-1">รอบเวลาเฝ้าระวัง (คั่นด้วยเครื่องหมายจุลภาค ,)</label>
-              <input id="admSlots" value="${esc((appData.settings.timeSlots || []).join(','))}" class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/50 border border-sky-200 text-slate-800" />
-            </div>
-            <div>
-              <label class="text-slate-600 font-semibold block mb-1">ระยะเวลาผ่อนผันก่อนแจ้งเตือน (นาที)</label>
-              <input id="admGrace" type="number" inputmode="numeric" value="${appData.settings.graceMinutes}" class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/50 border border-sky-200 text-slate-800" />
-            </div>
-            <div>
-              <label class="text-slate-600 font-semibold block mb-1">Gemini API Key (สำหรับสแกนสติ๊กเกอร์ AI) ${appData.settings.hasApiKey ? '<span class="text-emerald-600 font-bold">✓ ตั้งค่าแล้ว</span>' : '<span class="text-rose-500 font-bold">ยังไม่ได้ตั้งค่า</span>'}</label>
-              <input id="admApiKey" type="password" placeholder="วาง API Key ใหม่หากต้องการเปลี่ยน (เว้นว่างไว้หากใช้ค่าเดิม)" class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/50 border border-sky-200 text-slate-800" />
-            </div>
+            <div><label class="text-slate-600 font-semibold block mb-1">รหัส Admin PIN</label><input id="admPin" value="${esc(appData.settings.adminPin)}" class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/50 border border-sky-200 text-slate-800" /></div>
+            <div><label class="text-slate-600 font-semibold block mb-1">รอบเวลาเฝ้าระวัง (คั่นด้วยเครื่องหมายจุลภาค ,)</label><input id="admSlots" value="${esc((appData.settings.timeSlots || []).join(','))}" class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/50 border border-sky-200 text-slate-800" /></div>
+            <div><label class="text-slate-600 font-semibold block mb-1">ระยะเวลาผ่อนผันก่อนแจ้งเตือน (นาที)</label><input id="admGrace" type="number" inputmode="numeric" value="${appData.settings.graceMinutes}" class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/50 border border-sky-200 text-slate-800" /></div>
+            <div><label class="text-slate-600 font-semibold block mb-1">Gemini API Key ${appData.settings.hasApiKey ? '<span class="text-emerald-600 font-bold">✓ ตั้งค่าแล้ว</span>' : '<span class="text-rose-500 font-bold">ยังไม่ได้ตั้งค่า</span>'}</label><input id="admApiKey" type="password" placeholder="วาง API Key ใหม่หากต้องการเปลี่ยน" class="w-full px-4 py-2.5 rounded-2xl bg-sky-50/50 border border-sky-200 text-slate-800" /></div>
             <button onclick="saveAdminSettings()" class="px-6 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-white font-bold text-base shadow-sm">บันทึกการตั้งค่า</button>
           </div>`;
       } else if (tab === 'recorders') {
-        const list = (appData.settings && appData.settings.recorders) || [];
         box.innerHTML = `
           <div class="space-y-3 text-sm sm:text-base">
-            <label class="text-slate-700 font-semibold block">รายชื่อผู้บันทึก (พิมพ์ 1 ชื่อต่อ 1 บรรทัด — เพิ่ม / แก้ไข / ลบ ได้ทันที)</label>
-            <textarea id="admRecorders" rows="12" class="w-full p-3.5 rounded-2xl bg-sky-50/50 border border-sky-200 text-slate-800">${esc(list.join('\n'))}</textarea>
+            <label class="text-slate-700 font-semibold block">รายชื่อผู้บันทึก (พิมพ์ 1 ชื่อต่อ 1 บรรทัด)</label>
+            <textarea id="admRecorders" rows="12" class="w-full p-3.5 rounded-2xl bg-sky-50/50 border border-sky-200 text-slate-800">${esc(((appData.settings && appData.settings.recorders) || []).join('\n'))}</textarea>
             <button onclick="saveAdminRecorders()" class="px-6 py-2.5 rounded-2xl bg-sky-400 hover:bg-sky-500 text-white font-bold text-base shadow-sm">บันทึกรายชื่อผู้บันทึก</button>
           </div>`;
       } else if (tab === 'protocols') {
@@ -2272,8 +2277,7 @@
           <div class="p-4 rounded-2xl bg-sky-50/60 border border-sky-100 space-y-2 text-sm">
             <div class="font-bold text-base text-sky-900">${esc(p.title)}</div>
             <textarea id="proto_${idx}" rows="4" class="w-full p-3 rounded-xl bg-white border border-sky-200 text-slate-800 text-sm">${esc((p.items || []).join('\n'))}</textarea>
-          </div>`).join('') +
-          `<button onclick="saveAdminProtocols()" class="px-6 py-2.5 rounded-2xl bg-sky-400 hover:bg-sky-500 text-white font-bold text-base shadow-sm">บันทึกแนวทาง CPG ทั้งหมด</button>`;
+          </div>`).join('') + `<button onclick="saveAdminProtocols()" class="px-6 py-2.5 rounded-2xl bg-sky-400 hover:bg-sky-500 text-white font-bold text-base shadow-sm">บันทึกแนวทาง CPG ทั้งหมด</button>`;
       } else if (tab === 'patients') {
         box.innerHTML = appData.patients.map(p => `
           <div class="p-3.5 rounded-2xl bg-sky-50/50 border border-sky-100 flex items-center justify-between gap-2 text-sm">
@@ -2292,37 +2296,30 @@
         geminiApiKey: document.getElementById('admApiKey').value.trim()
       };
       showLoading('กำลังบันทึกการตั้งค่า...');
-      google.script.run.withSuccessHandler(data => {
-        appData = data; hideLoading(); renderAll();
-        showToast('success', 'บันทึกการตั้งค่าเรียบร้อย');
-      }).saveSettings(payload);
+      google.script.run
+        .withSuccessHandler(data => { appData = data; hideLoading(); renderAll(); showToast('success', 'บันทึกการตั้งค่าเรียบร้อย'); })
+        .withFailureHandler(err => { hideLoading(); showPopup({ type: 'error', title: 'บันทึกไม่สำเร็จ', message: err.message }); })
+        .saveSettings(payload);
     }
 
     function saveAdminRecorders() {
       const recorders = document.getElementById('admRecorders').value.split('\n').map(s => s.trim()).filter(Boolean);
-      const payload = {
-        adminPin: appData.settings.adminPin,
-        timeSlots: appData.settings.timeSlots,
-        graceMinutes: appData.settings.graceMinutes,
-        recorders: recorders
-      };
       showLoading('กำลังบันทึกรายชื่อผู้บันทึก...');
-      google.script.run.withSuccessHandler(data => {
-        appData = data; hideLoading(); renderAll();
-        showToast('success', 'บันทึกรายชื่อผู้บันทึกเรียบร้อย', `ทั้งหมด ${recorders.length} รายชื่อ`);
-      }).saveSettings(payload);
+      google.script.run
+        .withSuccessHandler(data => { appData = data; hideLoading(); renderAll(); showToast('success', 'บันทึกรายชื่อผู้บันทึกเรียบร้อย', `ทั้งหมด ${recorders.length} รายชื่อ`); })
+        .withFailureHandler(err => { hideLoading(); showPopup({ type: 'error', title: 'บันทึกไม่สำเร็จ', message: err.message }); })
+        .saveSettings({ adminPin: appData.settings.adminPin, timeSlots: appData.settings.timeSlots, graceMinutes: appData.settings.graceMinutes, recorders });
     }
 
     function saveAdminProtocols() {
       const updated = appData.protocols.map((p, idx) => ({
-        ...p,
-        items: document.getElementById('proto_' + idx).value.split('\n').map(s => s.trim()).filter(Boolean)
+        ...p, items: document.getElementById('proto_' + idx).value.split('\n').map(s => s.trim()).filter(Boolean)
       }));
       showLoading('กำลังบันทึกแนวทาง CPG...');
-      google.script.run.withSuccessHandler(data => {
-        appData = data; hideLoading(); renderAll();
-        showToast('success', 'บันทึกแนวทาง CPG เรียบร้อย');
-      }).saveProtocols(updated);
+      google.script.run
+        .withSuccessHandler(data => { appData = data; hideLoading(); renderAll(); showToast('success', 'บันทึกแนวทาง CPG เรียบร้อย'); })
+        .withFailureHandler(err => { hideLoading(); showPopup({ type: 'error', title: 'บันทึกไม่สำเร็จ', message: err.message }); })
+        .saveProtocols(updated);
     }
 
     async function adminDeletePatient(pid) {
@@ -2333,10 +2330,10 @@
       });
       if (!ok) return;
       showLoading('กำลังลบข้อมูล...');
-      google.script.run.withSuccessHandler(data => {
-        appData = data; hideLoading(); renderAll(); renderAdminTab('patients');
-        showToast('success', 'ลบข้อมูลผู้ป่วยเรียบร้อย');
-      }).deletePatient(pid);
+      google.script.run
+        .withSuccessHandler(data => { appData = data; hideLoading(); renderAll(); renderAdminTab('patients'); showToast('success', 'ลบข้อมูลผู้ป่วยเรียบร้อย'); })
+        .withFailureHandler(err => { hideLoading(); showPopup({ type: 'error', title: 'ลบไม่สำเร็จ', message: err.message }); })
+        .deletePatient(pid);
     }
 
     // ==================== UTILITIES ====================
