@@ -953,7 +953,7 @@
   <script>
     // ==================== ตัวเชื่อม GitHub Pages -> Google Apps Script ====================
     // นำลิงก์ Web App (ลงท้ายด้วย /exec) จาก Google Apps Script มาวางแทนที่ข้อความด้านล่าง
-    const GAS_API_URL = 'วางลิงก์_WEB_APP_URL_ที่นี่';
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycby9m0s6F8caCiau1-1XHu-HbTkXzMYG-k46nG55f0OvHWtd6frHyuPtRkGl1l6TkWVl/exec';
 
     if (typeof google === 'undefined' || !google.script) {
       window.google = {
@@ -969,7 +969,7 @@
           if (prop === 'withSuccessHandler') return fn => createGasProxy(fn, onFailure);
           if (prop === 'withFailureHandler') return fn => createGasProxy(onSuccess, fn);
           return (...args) => {
-            if (!GAS_API_URL || GAS_API_URL.includes('วางลิงก์')) {
+            if (!GAS_API_URL || GAS_API_URL.includes('https://script.google.com/macros/s/AKfycby9m0s6F8caCiau1-1XHu-HbTkXzMYG-k46nG55f0OvHWtd6frHyuPtRkGl1l6TkWVl/exec')) {
               if (onFailure) onFailure(new Error('ยังไม่ได้ใส่ลิงก์ Web App (/exec) ในตัวแปร GAS_API_URL'));
               return;
             }
