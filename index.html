@@ -159,11 +159,9 @@
 
       <!-- Sidebar Scrollable Content -->
       <div class="flex-1 overflow-y-auto p-3.5 space-y-5">
-        <!-- Main Topics -->
         <div class="space-y-1.5">
           <div class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400">หัวข้อหลัก</div>
 
-          <!-- Topic 1: Monitor + Sub-list of Active Patients -->
           <div>
             <div class="flex items-center gap-1">
               <button onclick="switchView('monitor'); closeMobileSidebar();" id="navMonitor" class="flex-1 flex items-center justify-between px-3.5 py-2.5 rounded-2xl font-bold text-sm transition nav-item-active">
@@ -175,7 +173,6 @@
               </button>
             </div>
 
-            <!-- Active Patients Sub-list under Monitor -->
             <div id="sidebarPatientSublist" class="mt-2 ml-2.5 pl-3 border-l-2 border-sky-200 space-y-2">
               <input id="searchActive" oninput="renderActiveList()" type="text" placeholder="🔍 ค้นหา ชื่อ / HN / AN..."
                 class="w-full px-3 py-2 rounded-xl bg-sky-50/80 border border-sky-200 text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-sky-400 transition" />
@@ -183,20 +180,17 @@
             </div>
           </div>
 
-          <!-- Topic 2: Registry -->
           <button onclick="switchView('registry'); closeMobileSidebar();" id="navRegistry" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl font-bold text-sm transition nav-item-idle">
             <span class="flex items-center gap-2.5"><span class="text-lg">🗂️</span><span>ทะเบียนผู้ป่วย</span></span>
             <span id="sidebarTotalCount" class="px-2 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-700">0</span>
           </button>
 
-          <!-- Topic 3: Assessment -->
           <button onclick="switchView('assessment'); closeMobileSidebar();" id="navAssessment" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl font-bold text-sm transition nav-item-idle">
             <span class="flex items-center gap-2.5"><span class="text-lg">📚</span><span>ประเมินความรู้เบาหวาน</span></span>
             <span id="sidebarAsmCount" class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">0</span>
           </button>
         </div>
 
-        <!-- Quick Tools -->
         <div class="space-y-1.5 pt-2 border-t border-sky-100/80">
           <div class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400">เครื่องมือด่วน</div>
           <button onclick="openPatientModal(); closeMobileSidebar();" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 transition">
@@ -217,7 +211,6 @@
         </div>
       </div>
 
-      <!-- Sidebar Footer: Admin -->
       <div class="p-3.5 border-t border-sky-100/80">
         <button onclick="openAdminGate(); closeMobileSidebar();" class="w-full flex items-center justify-between px-4 py-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold text-sm transition">
           <span class="flex items-center gap-2"><span>⚙️</span><span>ตั้งค่าผู้ดูแลระบบ</span></span>
@@ -233,11 +226,9 @@
       <header class="sticky top-0 z-20 bg-white/80 backdrop-blur-md border-b border-white/80 shadow-sm shadow-sky-100/50 no-print">
         <div class="px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
-            <!-- Toggle Sidebar Button (Always visible on both Desktop & Mobile) -->
             <button onclick="toggleSidebar()" title="เปิด/ซ่อนแถบเมนูด้านซ้าย" class="w-10 h-10 rounded-2xl bg-white hover:bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center shadow-sm shrink-0 transition">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
-            <!-- Active Topic Indicator -->
             <div id="topTopicIcon" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-400 text-white flex items-center justify-center text-xl shadow-sm shrink-0">🩺</div>
             <div class="min-w-0">
               <div class="text-xs font-bold text-sky-600 truncate">หัวข้อที่เปิดใช้งานอยู่ • <span id="topTopicCategory">เฝ้าระวังอาการ</span></div>
@@ -245,7 +236,6 @@
             </div>
           </div>
 
-          <!-- Top Right Quick Status -->
           <div class="flex items-center gap-2 shrink-0">
             <div class="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-sky-100 text-sm font-mono font-bold text-sky-700 shadow-sm">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -278,7 +268,6 @@
           </div>
 
           <div id="patientWorkspace" class="hidden space-y-5">
-            <!-- Critical Readmit Hypo Banner -->
             <div id="readmitHypoBanner" class="hidden rounded-3xl p-4 sm:p-5 bg-rose-50 border-2 border-rose-300 pulse-rose flex items-start gap-3">
               <span class="text-3xl">🚨</span>
               <div>
@@ -287,7 +276,6 @@
               </div>
             </div>
 
-            <!-- Overdue Alert Banner -->
             <div id="patientOverdueBanner" class="hidden rounded-3xl p-4 bg-amber-50/95 border-2 border-amber-200 flex flex-wrap items-center justify-between gap-3 no-print shadow-sm">
               <div class="flex items-center gap-2.5 text-amber-900 text-sm sm:text-base font-semibold">
                 <span class="text-2xl">⏰</span>
@@ -298,7 +286,6 @@
               </button>
             </div>
 
-            <!-- Patient Header Card -->
             <div class="pastel-card rounded-3xl p-5 sm:p-6">
               <div class="flex flex-wrap items-start justify-between gap-4">
                 <div>
@@ -328,7 +315,6 @@
                 </div>
               </div>
 
-              <!-- KPI Strip -->
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-5 border-t border-sky-100">
                 <div class="rounded-2xl bg-sky-50/80 border border-sky-100 p-3.5">
                   <div class="text-xs sm:text-sm text-sky-700 font-semibold">🩸 DTX ล่าสุด</div>
@@ -349,7 +335,6 @@
               </div>
             </div>
 
-            <!-- Monitoring Form + Right CPG Panel -->
             <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 no-print">
               <div class="xl:col-span-7 pastel-card rounded-3xl p-5 sm:p-6 space-y-5">
                 <div class="flex items-center justify-between gap-2">
@@ -418,7 +403,6 @@
                   </div>
                 </div>
 
-                <!-- Management + Recorder -->
                 <div class="rounded-2xl bg-white border-2 border-sky-200 overflow-hidden shadow-inner shadow-sky-50">
                   <div class="px-4 py-2.5 bg-sky-50/90 border-b border-sky-100 flex items-center justify-between">
                     <label class="text-sm font-bold text-sky-800">การแก้ไข / การพยาบาลที่ปฏิบัติ</label>
@@ -445,7 +429,6 @@
                 </div>
               </div>
 
-              <!-- Right CPG Guide -->
               <div class="xl:col-span-5 pastel-card rounded-3xl p-5 sm:p-6 flex flex-col">
                 <div class="mb-3">
                   <h3 class="font-bold text-lg text-pink-700">📋 แนวทางการจัดการ (CPG)</h3>
@@ -953,7 +936,7 @@
   <script>
     // ==================== ตัวเชื่อม GitHub Pages -> Google Apps Script ====================
     // นำลิงก์ Web App (ลงท้ายด้วย /exec) จาก Google Apps Script มาวางแทนที่ข้อความด้านล่าง
-    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycby9m0s6F8caCiau1-1XHu-HbTkXzMYG-k46nG55f0OvHWtd6frHyuPtRkGl1l6TkWVl/exec';
+    const GAS_API_URL = 'วางลิงก์_WEB_APP_URL_ที่นี่';
 
     if (typeof google === 'undefined' || !google.script) {
       window.google = {
@@ -969,7 +952,7 @@
           if (prop === 'withSuccessHandler') return fn => createGasProxy(fn, onFailure);
           if (prop === 'withFailureHandler') return fn => createGasProxy(onSuccess, fn);
           return (...args) => {
-            if (!GAS_API_URL || GAS_API_URL.includes('https://script.google.com/macros/s/AKfycby9m0s6F8caCiau1-1XHu-HbTkXzMYG-k46nG55f0OvHWtd6frHyuPtRkGl1l6TkWVl/exec')) {
+            if (!GAS_API_URL || GAS_API_URL.includes('วางลิงก์')) {
               if (onFailure) onFailure(new Error('ยังไม่ได้ใส่ลิงก์ Web App (/exec) ในตัวแปร GAS_API_URL'));
               return;
             }
